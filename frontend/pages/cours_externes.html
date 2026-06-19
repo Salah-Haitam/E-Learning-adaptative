@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cours en ligne — EduAI</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  <script src="/assets/js/theme.js"></script>
+  <style>
+    .ext-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--bg-elevated);
+      transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .ext-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-3px);
+    }
+    .ext-card .platform-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      border: 1px solid var(--primary-strong);
+    }
+    .ext-card .match-badge {
+      background: var(--gradient-primary);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: var(--shadow-glow-primary);
+    }
+    .ext-card .skill-pill {
+      background: var(--bg-overlay);
+      color: var(--text-secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-right: 4px;
+      display: inline-block;
+      margin-bottom: 4px;
+      border: 1px solid var(--border-subtle);
+    }
+    .ext-meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .lacunes-banner {
+      background: var(--gradient-soft);
+      border-left: 3px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border-top: 1px solid var(--primary-strong);
+      border-right: 1px solid var(--primary-strong);
+      border-bottom: 1px solid var(--primary-strong);
+    }
+    #ext-modal .modal-dialog { max-width: 900px; }
+    #ext-modal-content { max-height: 70vh; overflow-y: auto; padding-right: 8px; color: var(--text-primary); }
+    #ext-modal-content h2 { font-size: 18px; color: var(--primary); margin-top: 18px; font-weight: 700; }
+    #ext-modal-content h3 { font-size: 15px; margin-top: 14px; color: var(--text-primary); font-weight: 600; }
+    #ext-modal-content ul { padding-left: 1.4rem; color: var(--text-secondary); }
+    #ext-modal-content li { margin-bottom: 6px; line-height: 1.6; }
+    #ext-modal-content p { color: var(--text-secondary); line-height: 1.6; }
+    #ext-modal-content strong { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div class="brand"><i class="fas fa-graduation-cap"></i><div>Edu<span>AI</span></div></div>
+    <nav>
+      <a href="/pages/dashboard_apprenant.html"><i class="fas fa-home"></i> Tableau de bord</a>
+      <a href="/pages/cours.html"><i class="fas fa-book-open"></i> Mes cours</a>
+      <a href="/pages/cours_externes.html" class="active"><i class="fas fa-globe"></i> Cours en ligne</a>
+    </nav>
+    <div class="user-info">
+      <strong data-user-name>Chargement…</strong>
+      <span data-user-role></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <div class="eyebrow">Recommandations IA</div>
+        <h2>Cours <span class="gradient-text">en ligne</span></h2>
+      </div>
+      <div class="d-flex gap-2 align-items-center">
+        <button class="icon-btn" onclick="toggleTheme()" title="Changer de thème">
+          <span data-theme-icon>☀</span>
+        </button>
+        <button class="btn btn-sm btn-outline-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <!-- Banner lacunes -->
+      <div id="lacunes-banner" class="lacunes-banner" style="display:none">
+        <div class="d-flex align-items-start gap-3">
+          <div style="font-size:1.6rem">🎯</div>
+          <div class="flex-grow-1">
+            <div class="fw-600 mb-1">Recommandations basées sur votre profil</div>
+            <div id="lacunes-text" class="text-muted small"></div>
+          </div>
+          <button class="btn btn-sm btn-outline-primary" onclick="reloadRecommendations()">
+            <i class="fas fa-sync-alt me-1"></i>Actualiser
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="text-center py-5" style="display:none">
+        <i class="fas fa-search" style="font-size:3rem;color:#d1d5db"></i>
+        <h5 class="mt-3 text-muted">Aucune recommandation pour le moment</h5>
+        <p class="text-muted small">
+          Pour obtenir des recommandations personnalisées, l'IA a besoin de connaître votre profil.<br>
+          Lancez d'abord une analyse depuis votre tableau de bord.
+        </p>
+        <a href="/pages/dashboard_apprenant.html" class="btn btn-primary">
+          <i class="fas fa-arrow-left me-1"></i>Retour au tableau de bord
+        </a>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading-state" class="text-center py-5">
+        <div class="spinner" style="border-color:rgba(0,0,0,.1);border-top-color:var(--primary);width:40px;height:40px;margin:auto"></div>
+        <p class="mt-3 text-muted">Recherche de cours pertinents pour vous…</p>
+      </div>
+
+      <!-- Cards grid -->
+      <div id="ext-courses-grid" class="row g-3"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal: course content -->
+<div class="modal fade" id="ext-modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title mb-1" id="ext-modal-title">Aperçu du cours</h5>
+          <small id="ext-modal-meta" class="text-muted"></small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="ext-modal-loading" class="text-center py-4">
+          <div class="spinner" style="border-color:rgba(0,0,0,.1);border-top-color:var(--primary);width:32px;height:32px;margin:auto"></div>
+          <p class="mt-2 text-muted small">L'IA prépare un aperçu adapté à votre niveau…</p>
+        </div>
+        <div id="ext-modal-content" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script src="/assets/js/courses.js"></script>
+<script>
+const user = requireRole('apprenant');
+let extModalInstance;
+window.__EXT_COURSES = {};
+
+if (user) {
+  fillUserInfo(user);
+  extModalInstance = new bootstrap.Modal(document.getElementById('ext-modal'));
+  loadRecommendations();
+}
+
+async function loadRecommendations() {
+  const grid = document.getElementById('ext-courses-grid');
+  const loading = document.getElementById('loading-state');
+  const empty = document.getElementById('empty-state');
+  const banner = document.getElementById('lacunes-banner');
+
+  loading.style.display = 'block';
+  empty.style.display = 'none';
+  banner.style.display = 'none';
+  grid.innerHTML = '';
+
+  try {
+    const data = await agentAPI.externalRecommendations(9);
+    loading.style.display = 'none';
+
+    if (!data.recommendations || data.recommendations.length === 0) {
+      empty.style.display = 'block';
+      empty.querySelector('p').innerHTML =
+        'Aucune lacune détectée pour le moment — passez quelques quiz<br>pour que l\'IA puisse vous recommander des cours adaptés.';
+      return;
+    }
+
+    // Banner
+    banner.style.display = 'block';
+    const lac = (data.based_on_lacunes || []).slice(0, 3).filter(Boolean);
+    document.getElementById('lacunes-text').innerHTML =
+      `Niveau global : <strong>${data.user_level}</strong>` +
+      (lac.length
+        ? ` · Sujets ciblés : ${lac.map(l => `<span class="skill-pill">${escapeHtml(l)}</span>`).join('')}`
+        : '');
+
+    // Cards
+    grid.innerHTML = data.recommendations.map(r => {
+      window.__EXT_COURSES[r.course_id] = r;
+      const skills = (r.skills || []).slice(0, 4)
+        .map(s => `<span class="skill-pill">${escapeHtml(s)}</span>`).join('');
+      const diffBadge = levelBadge(r.difficulty);
+      return `
+        <div class="col-md-6 col-lg-4">
+          <div class="ext-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="platform-tag">${escapeHtml(r.platform)}</span>
+              <span class="match-badge">${r.match_percentage}% match</span>
+            </div>
+            <h6 class="fw-600 mb-1" style="line-height:1.3">${escapeHtml(r.title)}</h6>
+            <div class="text-muted small mb-2">
+              <i class="fas fa-university me-1"></i>${escapeHtml(r.institution)}
+            </div>
+            <div class="ext-meta mb-2">
+              ${diffBadge}
+              <span><i class="far fa-clock me-1"></i>${r.duration_hours}h</span>
+              <span><i class="fas fa-star text-warning me-1"></i>${r.rating}</span>
+            </div>
+            <div class="mb-2">${skills}</div>
+            <div class="small text-muted mb-3" style="flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical">
+              ${escapeHtml(r.description.substring(0, 180))}…
+            </div>
+            <button class="btn btn-sm btn-primary w-100" onclick="openExternalCourse('${r.course_id}')">
+              <i class="fas fa-eye me-1"></i>Voir le contenu
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+
+  } catch (err) {
+    loading.style.display = 'none';
+    empty.style.display = 'block';
+    if (err.detail && err.detail.includes('diagnostic')) {
+      empty.querySelector('p').innerHTML =
+        'L\'IA n\'a pas encore analysé votre profil.<br>Lancez une analyse depuis le tableau de bord pour obtenir des recommandations.';
+    } else {
+      empty.querySelector('p').textContent = err.detail || 'Erreur lors du chargement.';
+    }
+  }
+}
+
+async function openExternalCourse(courseId) {
+  const course = window.__EXT_COURSES[courseId];
+  if (!course) return;
+
+  document.getElementById('ext-modal-title').textContent = course.title;
+  document.getElementById('ext-modal-meta').innerHTML =
+    `<i class="fas fa-university me-1"></i>${escapeHtml(course.institution)} · ` +
+    `<span class="platform-tag">${escapeHtml(course.platform)}</span> · ` +
+    `${course.duration_hours}h · ★ ${course.rating}`;
+
+  document.getElementById('ext-modal-loading').style.display = 'block';
+  document.getElementById('ext-modal-content').style.display = 'none';
+  document.getElementById('ext-modal-content').innerHTML = '';
+  extModalInstance.show();
+
+  try {
+    const data = await agentAPI.externalCourseContent(courseId);
+    document.getElementById('ext-modal-loading').style.display = 'none';
+    const contentEl = document.getElementById('ext-modal-content');
+    contentEl.style.display = 'block';
+    contentEl.innerHTML = renderMarkdownLite(data.content);
+  } catch (err) {
+    document.getElementById('ext-modal-loading').style.display = 'none';
+    const contentEl = document.getElementById('ext-modal-content');
+    contentEl.style.display = 'block';
+    contentEl.innerHTML = `<div class="alert alert-danger">Erreur : ${escapeHtml(err.detail || 'Impossible de générer l\'aperçu')}</div>`;
+  }
+}
+
+function reloadRecommendations() {
+  loadRecommendations();
+}
+</script>
+</body>
+</html>

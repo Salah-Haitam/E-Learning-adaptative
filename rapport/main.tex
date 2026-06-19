@@ -1,0 +1,2061 @@
+% =====================================================================
+% RAPPORT PFA 2025-2026 — Plateforme E-Learning Adaptative EduAI
+% À coller tel quel dans Overleaf (compilateur : pdfLaTeX)
+% =====================================================================
+\documentclass[12pt,a4paper]{report}
+
+% --- Encodage et langue ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% --- Mise en page ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+
+% --- Graphiques et couleurs ---
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{primary}{HTML}{2563EB}
+\definecolor{accent}{HTML}{7C3AED}
+\definecolor{success}{HTML}{16A34A}
+\definecolor{warning}{HTML}{D97706}
+\definecolor{codebg}{HTML}{F3F4F6}
+\definecolor{codecomment}{HTML}{6B7280}
+\definecolor{codekw}{HTML}{C026D3}
+\definecolor{codestr}{HTML}{059669}
+
+% --- Tableaux ---
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{longtable}
+
+% --- Listes et code source ---
+\usepackage{enumitem}
+\usepackage{listings}
+\lstdefinestyle{codeStyle}{
+    backgroundcolor=\color{codebg},
+    commentstyle=\color{codecomment}\itshape,
+    keywordstyle=\color{codekw}\bfseries,
+    stringstyle=\color{codestr},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    numberstyle=\tiny\color{codecomment},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    framerule=0pt,
+    framesep=6pt,
+    aboveskip=12pt,
+    belowskip=12pt,
+}
+\lstset{style=codeStyle}
+\lstdefinelanguage{JSON}{
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left,
+  numberstyle=\tiny\color{codecomment},
+  stepnumber=1,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  literate=
+   *{0}{{{\color{codestr}0}}}{1}
+    {1}{{{\color{codestr}1}}}{1}
+    {2}{{{\color{codestr}2}}}{1}
+    {3}{{{\color{codestr}3}}}{1}
+    {4}{{{\color{codestr}4}}}{1}
+    {5}{{{\color{codestr}5}}}{1}
+    {6}{{{\color{codestr}6}}}{1}
+    {7}{{{\color{codestr}7}}}{1}
+    {8}{{{\color{codestr}8}}}{1}
+    {9}{{{\color{codestr}9}}}{1},
+}
+
+% --- Liens ---
+\usepackage[hidelinks,colorlinks=true,linkcolor=primary,citecolor=accent,urlcolor=primary]{hyperref}
+
+% --- Entêtes ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter\ -- #1}{}}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small EduAI -- PFA 2025-2026}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Titres de chapitres ---
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries\color{primary}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-30pt}{30pt}
+
+% --- Légendes ---
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=primary}}
+
+% --- Encadrés ---
+\usepackage[framemethod=tikz]{mdframed}
+\newmdenv[
+  linecolor=primary,
+  linewidth=2pt,
+  topline=false,bottomline=false,rightline=false,
+  innerleftmargin=12pt,innerrightmargin=10pt,
+  innertopmargin=8pt,innerbottommargin=8pt,
+  backgroundcolor=codebg,
+]{infobox}
+
+% --- Bibliographie ---
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{references.bib}
+
+% =====================================================================
+\begin{document}
+
+% =====================================================================
+%                         PAGE DE GARDE
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{1cm}
+{\large\bfseries Université / École d'Ingénierie}\\[0.2cm]
+{\large 4\textsuperscript{ème} année -- IA \& Data Science}\\[0.2cm]
+{\large Année universitaire 2025--2026}
+
+\vspace{2cm}
+\rule{\textwidth}{1.5pt}\\[0.4cm]
+{\Huge\bfseries\color{primary} Projet de Fin d'Année}\\[0.4cm]
+\rule{\textwidth}{1.5pt}
+
+\vspace{2cm}
+{\Huge\bfseries EduAI}\\[0.6cm]
+{\LARGE Plateforme E-Learning Adaptative}\\[0.4cm]
+{\Large\itshape avec Système Multi-Agents IA et Analyse Pédagogique Personnalisée}
+
+\vspace{2.5cm}
+
+\begin{tabular}{rl}
+\textbf{Réalisé par :} & \makecell[l]{IKTACHE Chouaib Haitam Salah-Eddine}\\[0.6cm]
+\textbf{Encadrant :} & M. SEKHARA\\[0.6cm]
+\textbf{Filière :} & Groupe 1A -- IA \& Data Science\\[0.6cm]
+\textbf{Période :} & 2025--2026\\
+\end{tabular}
+
+\vfill
+\rule{\textwidth}{0.5pt}\\[0.2cm]
+{\small Mémoire soutenu en \today}
+\end{titlepage}
+
+% =====================================================================
+%                         REMERCIEMENTS
+% =====================================================================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Je tiens à adresser mes plus sincères remerciements à toutes les personnes
+qui ont contribué, de près ou de loin, à la réussite de ce projet.
+
+Je remercie en premier lieu mon encadrant, \textbf{M. SEKHARA}, pour la
+confiance qu'il m'a accordée, sa disponibilité, ses orientations
+méthodologiques et la pertinence de ses critiques tout au long de ce
+travail.
+
+J'exprime ma gratitude à l'ensemble du corps enseignant de la filière
+\textit{IA \& Data Science} pour la qualité de la formation reçue, et
+particulièrement aux modules \textit{Architecture de Données},
+\textit{Big Data}, \textit{Deep Learning}, \textit{IA Distribué et SMA},
+ainsi que \textit{Data Mining}, dont les apports théoriques sont
+directement mobilisés dans ce projet.
+
+Je remercie enfin ma famille et mes proches pour leur soutien constant
+durant toute la durée de ce projet de fin d'année.
+
+% =====================================================================
+%                         RÉSUMÉ
+% =====================================================================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Le secteur de la formation en ligne connaît une croissance soutenue, mais
+la majorité des plateformes existantes proposent un contenu \textbf{statique},
+identique pour tous les apprenants. Ce constat a motivé la conception
+d'EduAI, une plateforme web e-learning dotée d'un \textbf{moteur
+d'adaptation pédagogique en temps réel} fondé sur un \textbf{système
+multi-agents}.
+
+Trois agents pédagogiques coopèrent au sein d'un orchestrateur Python :
+un \textit{Agent Diagnostic} fondé sur des règles métier qui calcule un
+\textbf{niveau de maîtrise dynamique par domaine}, un \textit{Agent
+Quiz} qui génère des QCM via Claude Haiku 4.5 en adaptant la difficulté
+au profil détecté, et un \textit{Agent Recommandation} qui suggère des
+modules grâce à des embeddings sémantiques. Un quatrième agent K-Means
+segmente la population apprenante en quatre profils pédagogiques. Un
+cinquième agent recommande des cours externes (Coursera, edX, MIT) à
+partir d'un catalogue curé de 129 cours réels. La plateforme intègre
+également un chatbot scopé au domaine éducatif.
+
+Le système est implémenté avec FastAPI, Firebase (Firestore + Realtime
+Database), un frontend HTML/CSS/JavaScript/Bootstrap, et exploite les
+bibliothèques scikit-learn et sentence-transformers. Une couverture de
+tests unitaires de 18 cas a été mise en place pour les composants
+critiques.
+
+\textbf{Mots-clés :} e-learning adaptatif, système multi-agents, NLP,
+embeddings sémantiques, K-Means, FastAPI, Firebase, Claude API.
+
+\vspace{1cm}
+\noindent\textbf{Abstract.} The online education sector has seen
+sustained growth, yet most existing platforms deliver \textit{static}
+content, identical for every learner. EduAI is a web e-learning
+platform equipped with a \textit{real-time pedagogical adaptation
+engine} powered by a multi-agent AI system. Three pedagogical agents
+cooperate: a rule-based \textit{Diagnostic Agent} that computes a
+dynamic per-domain mastery level, a \textit{Quiz Agent} that generates
+MCQs via Claude Haiku 4.5 with difficulty calibrated to the detected
+profile, and a \textit{Recommendation Agent} powered by semantic
+embeddings. A fourth K-Means clustering agent segments the learner
+population into four pedagogical profiles. The platform is built on
+FastAPI, Firebase, and Bootstrap, with 18 unit tests covering the
+critical components.
+
+\textbf{Keywords:} adaptive e-learning, multi-agent system, NLP,
+semantic embeddings, K-Means, FastAPI, Firebase, Claude API.
+
+% =====================================================================
+%                       TABLE DES MATIÈRES & LISTES
+% =====================================================================
+\tableofcontents
+\listoftables
+
+% --- Liste des abréviations ---
+\chapter*{Liste des abréviations}
+\addcontentsline{toc}{chapter}{Liste des abréviations}
+
+\begin{longtable}{|l|l|}
+\hline
+\textbf{Sigle} & \textbf{Signification} \\
+\hline
+API   & Application Programming Interface \\
+\hline
+BDD   & Base De Données \\
+\hline
+CRUD  & Create, Read, Update, Delete \\
+\hline
+DKT   & Deep Knowledge Tracing \\
+\hline
+HTTP(S) & HyperText Transfer Protocol (Secure) \\
+\hline
+IA    & Intelligence Artificielle \\
+\hline
+ITS   & Intelligent Tutoring System \\
+\hline
+JSON  & JavaScript Object Notation \\
+\hline
+JWT   & JSON Web Token \\
+\hline
+LLM   & Large Language Model \\
+\hline
+LoRA  & Low-Rank Adaptation \\
+\hline
+MCQ / QCM & Multiple Choice Question / Question à Choix Multiple \\
+\hline
+MESA  & Multi-agent Emergent Simulation Architecture \\
+\hline
+MOOC  & Massive Open Online Course \\
+\hline
+NCF   & Neural Collaborative Filtering \\
+\hline
+NDCG  & Normalized Discounted Cumulative Gain \\
+\hline
+NLP   & Natural Language Processing \\
+\hline
+PCA   & Principal Component Analysis \\
+\hline
+PDF   & Portable Document Format \\
+\hline
+PFA   & Projet de Fin d'Année \\
+\hline
+REST  & REpresentational State Transfer \\
+\hline
+RGPD  & Règlement Général sur la Protection des Données \\
+\hline
+SBERT & Sentence-BERT \\
+\hline
+SDK   & Software Development Kit \\
+\hline
+SMA   & Système Multi-Agents \\
+\hline
+SQL   & Structured Query Language \\
+\hline
+SVD   & Singular Value Decomposition \\
+\hline
+TLS   & Transport Layer Security \\
+\hline
+UML   & Unified Modeling Language \\
+\hline
+UUID  & Universally Unique Identifier \\
+\hline
+\end{longtable}
+
+% =====================================================================
+%                       INTRODUCTION GÉNÉRALE
+% =====================================================================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{}
+
+\section*{Contexte et motivation}
+
+L'essor des plateformes d'apprentissage en ligne, accentué par la
+démocratisation des outils numériques et l'émergence des modèles
+d'intelligence artificielle générative, a profondément transformé la
+manière dont les apprenants accèdent au savoir. Des acteurs majeurs
+comme \textit{Coursera}, \textit{edX} ou \textit{Khan Academy} comptent
+aujourd'hui plus de cent millions d'utilisateurs cumulés, et le marché
+mondial du e-learning dépasse 400 milliards de dollars en 2024
+\cite{globalmarketinsights2023}.
+
+Toutefois, malgré cette diversification de l'offre, la grande majorité
+des plateformes adopte un modèle \textbf{« one-size-fits-all »} : le même
+contenu vidéo, les mêmes quiz et le même rythme sont imposés à des
+apprenants dont les niveaux, styles cognitifs et objectifs varient
+considérablement. Cette absence de personnalisation contribue aux taux
+d'abandon élevés observés dans les MOOC, souvent supérieurs à 90\,\%
+\cite{jordan2015}.
+
+\section*{Problématique}
+
+Comment concevoir une plateforme e-learning qui \textbf{adapte
+automatiquement} son contenu, ses évaluations et ses recommandations à
+chaque apprenant, en temps réel et à un coût computationnel maîtrisé,
+tout en restant accessible sans expertise technique avancée du côté des
+formateurs ? L'enjeu est double : techniquement, fournir une boucle
+d'adaptation rapide et fiable ; pédagogiquement, garantir que cette
+adaptation reste explicable et alignée sur des références scientifiques
+(Bloom, Dreyfus).
+
+\section*{Objectifs du projet}
+
+Le présent projet vise à concevoir et réaliser \textbf{EduAI}, une
+plateforme e-learning intégrant :
+
+\begin{itemize}[leftmargin=*]
+\item un \textbf{moteur d'adaptation pédagogique} fondé sur un système
+      multi-agents (SMA) inspiré du module \textit{IA Distribué \& SMA} ;
+\item une \textbf{détection dynamique du niveau de maîtrise} par domaine,
+      recalculée à chaque interaction ;
+\item une \textbf{génération de quiz adaptatifs} pilotée par un grand
+      modèle de langue (Claude Haiku 4.5) avec prompt-engineering
+      sensible au profil ;
+\item un \textbf{moteur de recommandation interne} fondé sur des
+      embeddings sémantiques et la similarité cosinus ;
+\item un \textbf{moteur de recommandation externe} qui suggère des cours
+      Coursera/edX/MIT à partir d'un catalogue curé de 129 cours réels ;
+\item un \textbf{module de segmentation} K-Means classant les apprenants
+      en profils pédagogiques distincts ;
+\item un \textbf{chatbot pédagogique} dont la portée est strictement
+      limitée au contexte d'apprentissage.
+\end{itemize}
+
+\section*{Structure du rapport}
+
+Ce mémoire est structuré en quatre chapitres. Le \textbf{chapitre 1}
+présente l'analyse des besoins, les acteurs, et les diagrammes UML qui
+spécifient le système. Le \textbf{chapitre 2} détaille la conception
+architecturale en sept couches, le choix de stack technologique et la
+modélisation Firestore. Le \textbf{chapitre 3} décrit le développement
+de l'application web : backend FastAPI, frontend Bootstrap, intégration
+Firebase. Le \textbf{chapitre 4} traite en profondeur la composante IA
+\& Data Science : les agents Diagnostic, Quiz, Recommandation, le
+clustering K-Means et le traitement des logs. Une conclusion ouvre sur
+les perspectives d'évolution.
+
+% =====================================================================
+%        CHAPITRE 1 — Analyse et Spécification des Besoins
+% =====================================================================
+\chapter{Analyse et Spécification des Besoins}
+
+\section{Contexte général du e-learning adaptatif}
+
+Le \textit{e-learning adaptatif} désigne une famille de systèmes
+d'apprentissage en ligne capables d'ajuster dynamiquement le contenu, le
+rythme et le mode d'évaluation au profil de l'apprenant. Trois
+approches dominent la littérature \cite{vandewaetere2011}.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Systèmes à base de règles} (« knowledge tracing
+      classique »). Un \textit{tuteur intelligent} (ITS) maintient un
+      modèle explicite de l'apprenant fondé sur des règles métier.
+      Avantages : transparence, prédictibilité. Inconvénients :
+      maintenance coûteuse, faible scalabilité.
+\item \textbf{Systèmes statistiques}. Modèles probabilistes type
+      \textit{Bayesian Knowledge Tracing} (BKT) ou \textit{Item Response
+      Theory} (IRT). Très utilisés en évaluation à enjeu (GMAT, GRE),
+      mais requièrent des paramètres calibrés sur de grands volumes.
+\item \textbf{Systèmes à base d'apprentissage profond}. \textit{Deep
+      Knowledge Tracing} (DKT, Piech \textit{et al.} \cite{piech2015}),
+      \textit{Self-Attentive Knowledge Tracing} (SAKT). Excellents en
+      précision mais opaques.
+\end{enumerate}
+
+L'arrivée des modèles fondation (GPT-4, Claude, Llama) a ouvert un
+nouveau paradigme : plutôt que d'entraîner des modèles spécifiques pour
+chaque tâche, on peut désormais \textbf{piloter par prompt} un modèle
+généraliste capable de s'adapter à de multiples consignes. C'est le
+choix architectural retenu dans EduAI.
+
+\section{Étude de l'existant et critique}
+
+Le tableau~\ref{tab:plateformes} synthétise les caractéristiques des
+plateformes leaders sur l'axe \textit{adaptation pédagogique}.
+
+\begin{table}[h]
+\centering
+\caption{Comparatif des plateformes e-learning sur l'axe adaptation pédagogique}
+\label{tab:plateformes}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|X|X|}
+\hline
+\textbf{Plateforme} & \textbf{Adaptation contenu} & \textbf{Quiz adaptatifs} & \textbf{Recommandation} \\
+\hline
+Coursera & \textcolor{warning}{Statique} & \textcolor{warning}{Pré-écrits, fixes} & Basée sur enrôlement \\
+\hline
+edX & \textcolor{warning}{Statique} & \textcolor{warning}{Pré-écrits} & Filtrage collaboratif basique \\
+\hline
+Khan Academy & \textcolor{success}{Partielle (math)} & \textcolor{success}{Adaptatifs (math)} & Limitée au cursus \\
+\hline
+Knewton (B2B) & \textcolor{success}{Forte} & \textcolor{success}{Forte} & Forte (modèle propriétaire) \\
+\hline
+\textbf{EduAI (ce projet)} & \textcolor{success}{\textbf{Dynamique IA}} & \textcolor{success}{\textbf{Génératif (LLM)}} & \textcolor{success}{\textbf{Embeddings sémantiques}} \\
+\hline
+\end{tabularx}
+\end{table}
+
+À l'exception de Knewton (solution B2B propriétaire), aucune des grandes
+plateformes grand public ne propose une adaptation \textbf{multi-axes}
+combinant contenu, évaluation et parcours. La plupart des systèmes
+adaptatifs restent confinés à des disciplines structurées comme les
+mathématiques.
+
+\section{Présentation du projet}
+
+EduAI est une plateforme web hébergeable sur n'importe quel serveur
+Python compatible \texttt{uvicorn}. Elle propose trois rôles
+applicatifs (apprenant, formateur, administrateur) et un quatrième
+\textit{acteur logiciel} (agent IA) qui orchestre les composants
+d'adaptation.
+
+\begin{itemize}[leftmargin=*]
+\item Les \textbf{formateurs} créent des cours organisés en
+      \textbf{semaines}, chaque module étant créé depuis un PDF dont le
+      texte est automatiquement extrait.
+\item Les \textbf{apprenants} consultent les modules avec un résumé
+      adaptatif généré en temps réel, puis passent un quiz adaptatif (5
+      QCM, format JSON, généré par Claude).
+\item Les \textbf{administrateurs} disposent de tableaux de bord
+      analytiques (clustering K-Means, statistiques globales).
+\end{itemize}
+
+\section{Acteurs du système}
+
+Quatre acteurs interagissent avec la plateforme. Le tableau~\ref{tab:acteurs}
+synthétise leurs rôles et privilèges.
+
+\begin{table}[h]
+\centering
+\caption{Acteurs et privilèges associés}
+\label{tab:acteurs}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Acteur} & \textbf{Rôle et responsabilités} \\
+\hline
+Apprenant & S'inscrit et s'authentifie. Consulte les cours, passe les
+quiz adaptatifs et consulte sa progression. Interagit avec le chatbot.
+Reçoit des recommandations de cours internes et externes. \\
+\hline
+Formateur & Crée et maintient les cours et leurs modules. Importe les
+supports PDF (extraction de texte automatique). Consulte les
+statistiques agrégées des apprenants. \\
+\hline
+Administrateur & Gère le cycle de vie des comptes utilisateurs. Lance et
+consulte les segmentations K-Means. Accède aux indicateurs globaux. \\
+\hline
+Agent IA (SMA) & Entité logicielle autonome. Composée de cinq
+sous-agents (Diagnostic, Quiz, Recommandation interne, Recommandation
+externe, Clustering) orchestrés par \texttt{AgentOrchestrator}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Apprenant}
+
+L'apprenant est l'acteur central du système. Il interagit principalement
+avec quatre interfaces : son tableau de bord (vue d'ensemble), le
+catalogue de cours, l'interface modulaire (résumé + quiz adaptatif) et
+la page des cours externes recommandés. Tous les apprenants démarrent
+en \textbf{niveau débutant} ; leur niveau évolue dynamiquement selon
+leurs scores aux quiz.
+
+\subsection{Formateur}
+
+Le formateur crée des cours dans son domaine d'expertise. La création
+de modules se fait \textbf{exclusivement par upload de PDF} : aucune
+saisie manuelle de contenu n'est requise. Le serveur extrait le texte
+par \texttt{pypdf} et le stocke comme \texttt{content} du module
+exploitable ensuite par les agents IA.
+
+\subsection{Administrateur}
+
+L'administrateur est créé uniquement via le script CLI
+\texttt{scripts/create\_admin.py} (le \texttt{POST /auth/register} bloque
+explicitement la création publique d'admin). Il accède au tableau de
+bord administratif avec les indicateurs globaux et déclenche le
+clustering K-Means à la demande.
+
+\subsection{Agent IA (SMA)}
+
+Le système multi-agents est composé de cinq agents Python autonomes :
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{DiagnosticAgent} : analyse le profil apprenant et identifie
+      les lacunes.
+\item \textbf{QuizAgent} : génère et corrige des quiz adaptatifs via
+      Claude Haiku 4.5.
+\item \textbf{RecommendationAgent} : recommande des modules internes par
+      similarité cosinus sur embeddings.
+\item \textbf{ExternalRecoAgent} : recommande des cours Coursera/edX/MIT
+      depuis un catalogue curé de 129 cours.
+\item \textbf{ClusteringAgent} : segmente la population apprenante via
+      K-Means.
+\end{itemize}
+
+L'orchestration suit le paradigme inspiré du framework MESA
+\cite{mesa2020} : les agents s'exécutent en séquence pour les
+dépendances logiques (Diagnostic $\to$ Recommandation), et peuvent être
+appelés \textit{en parallèle} pour les opérations indépendantes.
+L'orchestrateur réel utilise une coordination Python directe plutôt que
+la bibliothèque MESA, pour rester léger et déployable sans dépendance
+supplémentaire.
+
+\section{Besoins fonctionnels}
+
+\subsection{Gestion des utilisateurs}
+
+\begin{itemize}[leftmargin=*]
+\item Inscription publique (apprenant ou formateur uniquement).
+\item Authentification par email + mot de passe, retour JWT.
+\item Refresh token (7 jours) pour prolonger la session.
+\item Récupération et mise à jour du profil utilisateur.
+\item Suppression d'un compte (admin uniquement).
+\end{itemize}
+
+\subsection{Gestion des contenus pédagogiques}
+
+\begin{itemize}[leftmargin=*]
+\item Création d'un cours (formateur/admin) : titre, description, domaine.
+\item Création d'un module \textbf{depuis un PDF} : extraction automatique
+      du texte, stockage du fichier original, métadonnées (semaine, ordre,
+      durée estimée).
+\item Remplacement ou suppression du PDF d'un module à tout moment.
+\item Listing public des cours et modules.
+\end{itemize}
+
+\subsection{Moteur de parcours adaptatif}
+
+\begin{itemize}[leftmargin=*]
+\item Génération d'un résumé adaptatif au niveau de l'apprenant à
+      l'ouverture d'un module (via Claude).
+\item Génération d'un quiz adaptatif (5 QCM JSON) au niveau détecté.
+\item Calcul d'un niveau de maîtrise par domaine recalculé à chaque
+      quiz soumis.
+\item Déverrouillage séquentiel des semaines : la semaine $N+1$ est
+      accessible une fois tous les modules de la semaine $N$ validés
+      (score $\geq$ 70\,\%).
+\end{itemize}
+
+\subsection{Évaluation et suivi}
+
+\begin{itemize}[leftmargin=*]
+\item Soumission d'un quiz : correction automatique côté serveur,
+      score sur 100, détail question par question.
+\item Marquage automatique d'un module comme \textbf{complété} si
+      score $\geq$ 70\,\%.
+\item Persistance des résultats avec doc ID déterministe
+      \texttt{\{user\_id\}\_\{module\_id\}} : un seul score par
+      (utilisateur, module), écrasé à chaque nouvelle tentative.
+\item Suivi de la progression par cours (modules complétés, temps total
+      passé).
+\end{itemize}
+
+\subsection{Tableau de bord analytique}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Apprenant} : statistiques personnelles, barres de maîtrise
+      par domaine, recommandations IA, score moyen.
+\item \textbf{Formateur} : liste des cours créés, statistiques agrégées
+      des apprenants inscrits.
+\item \textbf{Administrateur} : effectif global, clusters K-Means
+      visualisés avec étiquettes pédagogiques.
+\end{itemize}
+
+\section{Besoins non-fonctionnels}
+
+\subsection{Performance}
+
+\begin{itemize}[leftmargin=*]
+\item Latence API hors LLM : $<$ 200\,ms en P95.
+\item Latence quiz adaptatif (incluant Claude) : 2--4\,s.
+\item Latence résumé adaptatif : 2--3\,s.
+\item Latence chatbot : 1--2\,s.
+\item Démarrage serveur : 4--5\,s (initialisation paresseuse Firebase).
+\end{itemize}
+
+\subsection{Sécurité}
+
+\begin{itemize}[leftmargin=*]
+\item Mots de passe hashés bcrypt (coût 12).
+\item Authentification stateless par JWT signé HS256.
+\item Contrôle d'accès par rôle via décorateur \texttt{require\_role}.
+\item Création de comptes admin bloquée sur l'endpoint public.
+\item Validation des PDFs : signature magique \texttt{\%PDF},
+      limite 20\,MB.
+\item Pas d'exposition de secrets dans les logs.
+\end{itemize}
+
+\subsection{Disponibilité et scalabilité}
+
+\begin{itemize}[leftmargin=*]
+\item Backend stateless : déployable horizontalement derrière un load
+      balancer.
+\item Firebase (Firestore + Realtime DB) : scaling automatique géré par
+      Google Cloud.
+\item Découplage des agents IA : chaque agent peut être déplacé dans un
+      service séparé en V2.
+\end{itemize}
+
+\subsection{Maintenabilité}
+
+\begin{itemize}[leftmargin=*]
+\item Code Python typé (annotations), schémas Pydantic.
+\item Séparation stricte des couches (api $\to$ services $\to$ agents).
+\item Tests unitaires \texttt{pytest} (18 cas) sur les composants
+      critiques.
+\item Initialisation paresseuse de Firebase pour permettre les tests
+      sans credentials.
+\item Documentation technique : \texttt{docs/TRAINING.md}, README,
+      docstrings.
+\end{itemize}
+
+\section{Diagrammes UML}
+
+\subsection{Diagramme des cas d'utilisation global}
+
+La figure conceptuelle ci-dessous (rendue en Mermaid dans le dépôt,
+\texttt{docs/diagrams/usecase.mmd}) présente les cas d'utilisation
+principaux par acteur. Une représentation textuelle simplifiée est
+fournie ici.
+
+\begin{infobox}
+\textbf{Apprenant.} S'inscrire $\to$ Se connecter $\to$ Parcourir les
+cours $\to$ Ouvrir un module $\to$ Lire le résumé adaptatif $\to$ Passer
+le quiz $\to$ Consulter son dashboard $\to$ Consulter ses
+recommandations (internes + externes) $\to$ Interroger le chatbot.
+
+\textbf{Formateur.} Se connecter $\to$ Créer un cours $\to$ Uploader des
+PDFs $\to$ Consulter les statistiques des apprenants.
+
+\textbf{Administrateur.} Se connecter $\to$ Lister les utilisateurs $\to$
+Lancer le clustering K-Means $\to$ Consulter les indicateurs globaux.
+\end{infobox}
+
+\subsection{Diagrammes de séquence principaux}
+
+Trois scénarios critiques sont modélisés en diagrammes de séquence
+(disponibles en \texttt{docs/diagrams/sequence-*.mmd}).
+
+\paragraph{Scénario 1 : Authentification.}
+Le client envoie \texttt{POST /auth/login} avec email et mot de passe.
+Le serveur interroge Firestore, vérifie le hash bcrypt, génère un
+access token (30 min) et un refresh token (7 j), puis renvoie le tout.
+Le client stocke les tokens en \texttt{localStorage} et redirige vers
+le dashboard correspondant au rôle.
+
+\paragraph{Scénario 2 : Génération de quiz adaptatif.}
+À l'ouverture d'un quiz, le client envoie \texttt{GET /quiz/\{module\_id\}}.
+Le serveur récupère le module, calcule le niveau de maîtrise de
+l'apprenant pour le domaine du cours, construit un prompt
+\textit{system + user} avec consigne d'adaptation, appelle l'API
+Anthropic (Claude Haiku 4.5), parse le JSON retourné, et renvoie
+les 5 QCM au client. Latence cible : 2--4\,s.
+
+\paragraph{Scénario 3 : Pipeline diagnostic + recommandation.}
+Le client envoie \texttt{POST /agent/run}. L'orchestrateur exécute
+séquentiellement le \texttt{DiagnosticAgent} (lecture des quiz\_results,
+calcul des lacunes et mastery\_per\_domain) puis le
+\texttt{RecommendationAgent} (encodage des lacunes, similarité cosinus
+contre les modules). Les deux rapports sont persistés dans Firestore
+et renvoyés en une seule réponse JSON.
+
+\subsection{Diagramme de classes}
+
+Les principales classes Python du domaine sont :
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{User}, \texttt{Course}, \texttt{Module}, \texttt{Progress},
+      \texttt{QuizResult}, \texttt{Diagnostic}, \texttt{Recommendation},
+      \texttt{ClusterSnapshot} : schémas Pydantic dans \texttt{schemas/}.
+\item \texttt{DiagnosticAgent}, \texttt{QuizAgent},
+      \texttt{RecommendationAgent}, \texttt{ExternalRecoAgent},
+      \texttt{ClusteringAgent} : agents IA dans \texttt{agents/}.
+\item \texttt{FirebaseService} : façade unique d'accès à Firestore et
+      Realtime DB.
+\item \texttt{AgentOrchestrator} : orchestrateur séquentiel + parallèle.
+\end{itemize}
+
+Le diagramme de classes complet (Mermaid) est disponible en
+\texttt{docs/diagrams/class.mmd}.
+
+% =====================================================================
+%        CHAPITRE 2 — Conception et Architecture du Système
+% =====================================================================
+\chapter{Conception et Architecture du Système}
+
+\section{Choix de l'architecture globale}
+
+L'architecture retenue est un \textbf{monolithe modulaire} structuré en
+couches, plutôt qu'une architecture micro-services au sens strict.
+Cette décision tient compte du contexte du projet (livraison en une
+semaine, équipe d'une personne, charge attendue faible) tout en
+préservant la possibilité d'éclatement futur en micro-services : chaque
+agent IA est implémenté comme une classe indépendante sans état
+partagé, ce qui permet de le déplacer trivialement dans un service
+dédié si la charge l'exige.
+
+\begin{infobox}
+\textbf{Pourquoi pas micro-services dès la V1 ?} Les micro-services
+introduisent un coût opérationnel élevé (orchestration, observabilité,
+contrats inter-services, déploiements multiples) qui n'est justifié
+qu'à partir d'une certaine taille d'équipe et de charge. Le pattern
+\textit{« monolith first »} préconisé par Martin Fowler est plus adapté
+à un projet de fin d'année. La séparation par modules Python prépare
+néanmoins la migration éventuelle.
+\end{infobox}
+
+\section{Stack technologique et justification des choix}
+
+Le tableau~\ref{tab:stack} récapitule l'ensemble des technologies
+retenues.
+
+\begin{table}[h]
+\centering
+\caption{Stack technique de la plateforme EduAI}
+\label{tab:stack}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Couche} & \textbf{Technologie} & \textbf{Rôle} \\
+\hline
+Frontend & HTML / CSS / JavaScript & Pages statiques \\
+\hline
+ & Bootstrap 5 & Mise en forme et composants UI \\
+\hline
+ & Chart.js & Visualisations sur dashboards \\
+\hline
+Backend & FastAPI & Framework web async \\
+\hline
+ & Pydantic & Validation des schémas \\
+\hline
+ & python-jose & Génération et vérification JWT \\
+\hline
+ & passlib + bcrypt & Hash sécurisé des mots de passe \\
+\hline
+Base de données & Firebase Firestore & Données structurées \\
+\hline
+ & Firebase Realtime DB & Logs temps réel \\
+\hline
+Gestion PDF & pypdf 6.x & Extraction de texte \\
+\hline
+IA & Anthropic SDK (Claude Haiku 4.5) & Génération de quiz, résumés, chat \\
+\hline
+ & sentence-transformers & Embeddings sémantiques (recommandation) \\
+\hline
+ & scikit-learn 1.x & K-Means clustering \\
+\hline
+ & PyTorch (transitive) & Backend des embeddings \\
+\hline
+Tests & pytest 8.x & Tests unitaires \\
+\hline
+\end{tabularx}
+\end{table}
+
+\paragraph{Backend : FastAPI.} Retenu pour sa performance native (basée
+sur Starlette et Uvicorn), sa validation automatique via Pydantic, sa
+génération automatique de documentation OpenAPI/Swagger et sa
+compatibilité avec l'écosystème IA Python.
+
+\paragraph{Base de données : Firebase.} Combine deux services
+complémentaires : \textbf{Firestore} (base documentaire pour les données
+structurées) et \textbf{Realtime Database} (base orientée évènement
+pour les logs de session) \cite{firebase}.
+
+\paragraph{Authentification : JWT + bcrypt.} L'authentification
+stateless par JWT évite la gestion de sessions côté serveur. Les mots
+de passe sont hashés avec bcrypt (coût 12).
+
+\paragraph{IA : Claude + sentence-transformers + scikit-learn.}
+Combinaison qui couvre tous les besoins sans entraîner de modèle
+profond depuis zéro :
+\begin{itemize}[leftmargin=*]
+\item Claude Haiku 4.5 \cite{anthropic2025} pour la génération
+      pédagogique (quiz, résumés, chat) ;
+\item Sentence-BERT \cite{reimers2019} pour la similarité sémantique
+      (recommandation) ;
+\item K-Means \cite{macqueen1967} pour la segmentation apprenants.
+\end{itemize}
+
+\section{Architecture en 7 couches}
+
+L'architecture est organisée en sept couches logiques. Chaque couche
+expose une interface clairement définie et n'a pas connaissance des
+détails d'implémentation des couches inférieures.
+
+\subsection{Couche Présentation (Frontend)}
+
+Frontend statique HTML/CSS/JavaScript + Bootstrap 5 + Chart.js, servi
+directement par FastAPI via \texttt{StaticFiles}. Aucune dépendance à
+un framework JS lourd (React, Vue) pour minimiser la dette technique et
+accélérer le prototypage.
+
+\paragraph{Pages clés :} \texttt{login.html}, \texttt{register.html},
+\texttt{dashboard\_apprenant.html}, \texttt{dashboard\_formateur.html},
+\texttt{dashboard\_admin.html}, \texttt{cours.html},
+\texttt{cours\_detail.html}, \texttt{quiz.html},
+\texttt{cours\_externes.html}.
+
+\paragraph{Modules JS :} \texttt{api.js} (client REST avec refresh token
+auto), \texttt{auth.js} (gestion session + redirections par rôle),
+\texttt{courses.js} (logique d'affichage et openModule).
+
+\subsection{Couche API Gateway (FastAPI)}
+
+L'application FastAPI expose \textbf{sept routeurs} regroupés
+sémantiquement :
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{auth\_router} : inscription, connexion, refresh.
+\item \texttt{user\_router} : CRUD utilisateurs.
+\item \texttt{course\_router} : CRUD cours + modules, upload PDF.
+\item \texttt{quiz\_router} : génération, soumission, résumé adaptatif.
+\item \texttt{progress\_router} : suivi de progression.
+\item \texttt{agent\_router} : pipeline IA, clustering, reco externe.
+\item \texttt{chat\_router} : interaction chatbot.
+\end{itemize}
+
+Chaque endpoint déclare ses prérequis d'authentification via
+\texttt{Depends(get\_current\_user)} ou \texttt{Depends(require\_role(...))}.
+
+\subsection{Couche Métier (Services)}
+
+Cette couche encapsule la logique transverse, principalement via
+\texttt{FirebaseService}, façade unique d'accès à Firestore et
+Realtime DB. Elle masque la mécanique des accès BDD aux agents et
+routeurs.
+
+\begin{lstlisting}[language=Python,caption={Extrait du FirebaseService}]
+class _LazyClient:
+    """Defer Firebase initialization until first attribute access."""
+    def __getattr__(self, name):
+        if not firebase_admin._apps:
+            cred = credentials.Certificate(settings.FIREBASE_CRED_PATH)
+            firebase_admin.initialize_app(cred, {...})
+        return getattr(firestore.client(), name)
+\end{lstlisting}
+
+L'initialisation paresseuse permet d'exécuter les tests unitaires sans
+exiger les credentials Firebase, ce qui est crucial pour la CI.
+
+\subsection{Couche Data (Firebase)}
+
+Deux services Firebase sont utilisés conjointement :
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Firestore} (\textit{documents NoSQL}) : données
+      structurées et requêtables (utilisateurs, cours, modules,
+      progressions, quiz\_results, diagnostics, recommendations,
+      chat\_history, clustering).
+\item \textbf{Realtime Database} (\textit{JSON tree}) : logs de session
+      en temps réel, agrégeables par utilisateur et par cours.
+\end{itemize}
+
+\subsection{Couche Stockage de fichiers}
+
+Les PDFs uploadés par les formateurs sont sauvegardés sur le système de
+fichiers local sous \texttt{data/uploads/pdfs/\{moduleId\}\_\{uuid\}.pdf}.
+Cette approche évite l'usage de Firebase Storage (service supplémentaire
+à configurer) tout en permettant un téléchargement contrôlé via un
+endpoint authentifié.
+
+\subsection{Couche IA \& ML}
+
+Cette couche contient les artefacts d'apprentissage automatique :
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Modèle K-Means} entraîné en ligne sur la population
+      apprenante (\texttt{scikit-learn}).
+\item \textbf{Modèle d'embeddings} \texttt{all-MiniLM-L6-v2}
+      (\texttt{sentence-transformers}, 384 dimensions).
+\item \textbf{Embeddings pré-calculés} pour le catalogue de 129 cours
+      externes (\texttt{data/external\_courses\_embeddings.npy}).
+\item \textbf{Modèle fondation} Claude Haiku 4.5 (API distante).
+\end{itemize}
+
+\paragraph{Note sur la TOC originale.} Le cahier des charges initial
+évoquait Keras et PySpark pour cette couche. Ces technologies n'ont pas
+été retenues : Keras est inadapté à notre besoin (pas d'entraînement de
+réseaux de neurones depuis zéro) et PySpark est surdimensionné pour la
+charge attendue. Le traitement analytique est réalisé directement avec
+\texttt{pandas}, jugé suffisant pour l'effectif visé. PySpark est
+identifié comme \textbf{perspective d'évolution} si la plateforme passe
+à plus de 10\,000 apprenants actifs.
+
+\subsection{Couche Agents IA (SMA)}
+
+Les cinq agents Python sont orchestrés par \texttt{AgentOrchestrator}.
+L'orchestrateur réel n'utilise pas la bibliothèque MESA, mais
+implémente une coordination directe en Python pur (séquentielle +
+parallèle selon les dépendances). Le paradigme MESA reste
+conceptuellement pertinent et peut être adopté en V2 pour gérer des
+populations d'agents plus complexes.
+
+\section{Modélisation de la base de données}
+
+\subsection{Schéma Firestore (données structurées)}
+
+Le tableau~\ref{tab:firestore} décrit les principales collections
+Firestore utilisées.
+
+\begin{table}[h]
+\centering
+\caption{Structure des collections Firestore}
+\label{tab:firestore}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Collection} & \textbf{Champs principaux} \\
+\hline
+\texttt{users/\{uid\}} & email, password\_hash, full\_name, role,
+initial\_level, learning\_style, created\_at \\
+\hline
+\texttt{courses/\{courseId\}} & title, description, domain, created\_by,
+created\_at \\
+\hline
+\texttt{courses/\{courseId\}/modules/\{moduleId\}} & title, content (extrait
+PDF), week, order, estimated\_minutes, pdf\_url, pdf\_filename \\
+\hline
+\texttt{progress/\{uid\_courseId\}} & user\_id, course\_id,
+completed\_modules[], total\_time\_seconds, last\_accessed \\
+\hline
+\texttt{quiz\_results/\{uid\_moduleId\}} & user\_id, module\_id, score,
+correct\_answers, generated\_at \\
+\hline
+\texttt{diagnostics/\{uid\}} & lacunes[], risk\_level, mastery\_per\_domain,
+overall\_mastery, generated\_at \\
+\hline
+\texttt{recommendations/\{uid\}} & recommendations[], generated\_at \\
+\hline
+\texttt{chat\_history/\{uid\}/messages} & role, content, timestamp \\
+\hline
+\texttt{clustering/latest} & n\_users, n\_clusters, clusters[], users[],
+inertia, generated\_at \\
+\hline
+\end{tabularx}
+\end{table}
+
+\paragraph{Décision clé : ID déterministe pour quiz\_results.} Plutôt
+qu'un \texttt{uuid} aléatoire, chaque résultat de quiz utilise
+\texttt{doc\_id = \{user\_id\}\_\{module\_id\}}. Cela garantit qu'il n'y
+a qu'\textbf{une seule entrée par (utilisateur, module)} : une nouvelle
+tentative écrase l'ancienne. Ce choix évite la création d'un index
+composite Firestore qui aurait été nécessaire pour interroger
+l'historique.
+
+\subsection{Realtime Database (logs temps réel)}
+
+La Realtime Database stocke les évènements de session sous forme de
+tree JSON :
+
+\begin{lstlisting}[language=JSON,caption={Structure des logs Realtime DB}]
+{
+  "session_logs": {
+    "{uid}": {
+      "{auto_key}": {
+        "user_id": "...",
+        "action": "module_opened|quiz_submitted|...",
+        "module_id": "...",
+        "course_id": "...",
+        "timestamp": 1730000000
+      }
+    }
+  }
+}
+\end{lstlisting}
+
+Ces logs alimentent les calculs analytiques (temps passé par module,
+parcours utilisateur). Ils sont écrits en mode \texttt{fire-and-forget}
+côté serveur pour ne pas pénaliser la latence des endpoints.
+
+\section{Pipeline de données global}
+
+Le pipeline d'adaptation suit le flux ci-dessous, déclenché par
+l'action utilisateur.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Saisie} : l'apprenant soumet un quiz $\to$
+      \texttt{POST /quiz/submit}.
+\item \textbf{Persistance} : \texttt{quiz\_results} mis à jour
+      (Firestore, doc ID déterministe).
+\item \textbf{Mise à jour de la progression} : si score $\geq$ 70\,\%, le
+      module est ajouté à \texttt{completed\_modules}.
+\item \textbf{Analyse à la demande} : le clic ultérieur sur
+      \textit{« Analyser mon profil »} déclenche le pipeline
+      \texttt{POST /agent/run} (Diagnostic $\to$ Recommandation).
+\item \textbf{Visualisation} : le dashboard refetch les données et met
+      à jour les barres de maîtrise, les recommandations et le risk
+      level.
+\item \textbf{Recommandation externe} : à l'ouverture de la page
+      \texttt{cours\_externes.html}, l'\texttt{ExternalRecoAgent}
+      réutilise les lacunes calculées pour recommander des cours
+      Coursera/edX par similarité cosinus.
+\end{enumerate}
+
+% =====================================================================
+%      CHAPITRE 3 — Développement de l'Application Web
+% =====================================================================
+\chapter{Développement de l'Application Web}
+
+\section{Structure du projet et arborescence}
+
+\begin{lstlisting}[language=bash,caption={Arborescence simplifiée du projet}]
+elearning/
+|-- main.py                     # Point d'entree FastAPI
+|-- requirements.txt            # Dependances Python
+|-- .env                        # Variables d'environnement (non commite)
+|-- config/firebase_config.py   # Init Firebase paresseuse
+|-- core/
+|   |-- config.py               # Settings Pydantic
+|   |-- security.py             # JWT + bcrypt
+|   `-- dependencies.py         # FastAPI Depends
+|-- schemas/                    # Modeles Pydantic
+|-- api/                        # 7 routeurs FastAPI
+|-- services/firebase_service.py
+|-- agents/
+|   |-- diagnostic_agent.py     # Regles metier
+|   |-- quiz_agent.py           # Claude API + prompts adaptatifs
+|   |-- recommendation_agent.py # sentence-transformers + cosine
+|   |-- external_reco_agent.py  # Catalogue externe + Claude
+|   |-- clustering_agent.py     # K-Means sklearn
+|   `-- orchestrator.py         # Orchestration multi-agents
+|-- frontend/                   # HTML/CSS/JS/Bootstrap
+|-- tests/                      # 18 tests unitaires
+|-- data/
+|   |-- uploads/pdfs/           # PDFs uploades
+|   |-- external_courses.json   # Catalogue de 129 cours
+|   `-- external_courses_embeddings.npy
+|-- scripts/                    # Outils CLI (seed, admin, ...)
+`-- docs/TRAINING.md            # Methodologie d'entrainement
+\end{lstlisting}
+
+\section{Backend — API FastAPI}
+
+\subsection{Authentification et sécurité (JWT / bcrypt)}
+
+À l'inscription ou à la connexion, le serveur émet un \textbf{access
+token} JWT signé HS256 (durée de vie 30 minutes) et un \textbf{refresh
+token} (7 jours). Toutes les routes protégées vérifient la signature et
+l'expiration via le \texttt{Depends(get\_current\_user)}.
+
+\begin{lstlisting}[language=Python,caption={Génération d'un access token}]
+def create_access_token(payload: dict) -> str:
+    payload = payload.copy()
+    payload["type"] = "access"
+    payload["exp"] = datetime.utcnow() + timedelta(
+        minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
+    )
+    return jwt.encode(
+        payload,
+        settings.JWT_SECRET_KEY,
+        algorithm=settings.JWT_ALGORITHM,
+    )
+\end{lstlisting}
+
+Les mots de passe sont hashés avec bcrypt (coût 12). Le décorateur
+\texttt{require\_role(*roles)} interdit l'accès à un endpoint si le
+rôle du JWT n'est pas dans la liste autorisée. La route
+\texttt{POST /auth/register} bloque par ailleurs explicitement la
+création publique de comptes admin.
+
+\subsection{Gestion des utilisateurs et profils}
+
+Le routeur \texttt{user\_router} expose les endpoints classiques :
+\texttt{GET /users/me}, \texttt{PUT /users/me}, \texttt{GET /users/} (admin
+uniquement), \texttt{DELETE /users/\{id\}} (admin uniquement). Tous les
+utilisateurs sont créés avec le rôle \texttt{apprenant} par défaut, sauf
+si \texttt{role=formateur} est explicitement spécifié à l'inscription.
+
+\subsection{CRUD cours et modules pédagogiques}
+
+Le routeur \texttt{course\_router} gère les cours et leurs modules, avec
+deux endpoints particulièrement importants :
+
+\paragraph{\texttt{POST /courses/\{id\}/modules/from-pdf}.} Endpoint
+\texttt{multipart/form-data} qui crée un module à partir d'un PDF :
+
+\begin{enumerate}[leftmargin=*]
+\item Validation de la signature magique \texttt{\%PDF}.
+\item Validation de la taille ($\leq$ 20 MB).
+\item Extraction du texte via \texttt{pypdf} (plafonné à 50\,000
+      caractères pour respecter la limite 1\,MB par document Firestore).
+\item Sauvegarde du PDF original sur disque.
+\item Création du document Firestore avec \texttt{content},
+      \texttt{pdf\_url}, \texttt{pdf\_filename}, \texttt{week},
+      \texttt{order}, \texttt{estimated\_minutes}.
+\end{enumerate}
+
+\paragraph{\texttt{POST /courses/\{id\}/modules/\{mid\}/pdf}.}
+Remplace le PDF d'un module existant, ré-extrait le texte et met à
+jour le content.
+
+\subsection{Gestion des quiz et progression}
+
+Le routeur \texttt{quiz\_router} expose trois endpoints principaux :
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{GET /quiz/summary/\{module\_id\}} : génère un résumé
+      adaptatif via Claude (max\_tokens=800).
+\item \texttt{GET /quiz/\{module\_id\}} : génère 5 QCM JSON via Claude
+      (max\_tokens=4000).
+\item \texttt{POST /quiz/submit} : reçoit les réponses utilisateur, les
+      compare aux clés de correction côté serveur, calcule un score sur
+      100, marque automatiquement le module comme complété si
+      score $\geq$ 70\,\%, et persiste le résultat dans Firestore.
+\end{itemize}
+
+Le calcul du niveau de l'apprenant (\texttt{user\_level}) qui paramètre
+le prompt est délégué à la fonction \texttt{\_user\_mastery\_for\_course}
+qui interroge Firestore en live (cf. chapitre 4).
+
+\subsection{Router Agent IA}
+
+Le routeur \texttt{agent\_router} regroupe les endpoints multi-agents :
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{POST /agent/run} : pipeline complet Diagnostic +
+      Recommandation interne.
+\item \texttt{GET /agent/diagnostic} : récupère le dernier diagnostic
+      sauvegardé.
+\item \texttt{GET /agent/recommendations} : récupère la dernière
+      recommandation interne.
+\item \texttt{POST /agent/clusters} : entraîne K-Means sur la population
+      (admin uniquement).
+\item \texttt{GET /agent/clusters} : récupère le snapshot K-Means.
+\item \texttt{GET /agent/external-recommendations} : recommande des
+      cours Coursera/edX selon les lacunes.
+\item \texttt{GET /agent/external-recommendations/\{cid\}/content} :
+      génère un aperçu Claude adaptatif d'un cours externe.
+\end{itemize}
+
+\section{Frontend — Interface utilisateur}
+
+\subsection{Page d'accueil et authentification}
+
+La page \texttt{index.html} sert de landing page avec deux call-to-action
+(\textit{Se connecter}, \textit{Créer un compte}). Les pages
+\texttt{login.html} et \texttt{register.html} contiennent les
+formulaires correspondants, gérés par les fonctions
+\texttt{initLoginForm} et \texttt{initRegisterForm} dans
+\texttt{auth.js}. Le formulaire d'inscription bloque le choix du rôle
+\texttt{admin} et fixe \texttt{initial\_level=debutant} pour les
+apprenants.
+
+\subsection{Dashboard Apprenant}
+
+Page la plus dense de l'application, organisée en six zones :
+
+\begin{enumerate}[leftmargin=*]
+\item Stats top : 4 cartes (cours inscrits, modules complétés, score
+      moyen, temps total).
+\item Section diagnostic : message de l'agent + risk level + niveau
+      global + nombre de lacunes.
+\item Section \textit{Maîtrise par domaine} : barres de progression
+      colorées par domaine, avec hint pour atteindre le niveau suivant.
+\item Section \textit{Cours recommandés par l'IA} : liste des modules
+      internes suggérés.
+\item Section \textit{Ma progression} : barres par cours inscrit.
+\item Sidebar : navigation vers les pages clés + lien
+      \texttt{Cours en ligne} (recommandations externes).
+\end{enumerate}
+
+Un bouton \textit{« Analyser mon profil »} déclenche le pipeline
+\texttt{POST /agent/run} et rafraîchit toute la page.
+
+\subsection{Dashboard Formateur}
+
+Le dashboard formateur affiche la liste des cours créés par
+l'utilisateur, avec un raccourci vers la création de modules. Les
+statistiques agrégées des apprenants inscrits seront ajoutées en V2.
+
+\subsection{Dashboard Administrateur}
+
+Le dashboard admin présente l'effectif global, la répartition par rôle,
+et la section \textit{Clustering K-Means} avec un bouton « Exécuter le
+clustering ». Les clusters sont affichés en cartes colorées (violet =
+Avancé, bleu = Régulier, vert = Débutant en cours, rouge = En
+difficulté).
+
+\subsection{Interface quiz adaptatif}
+
+La page \texttt{quiz.html} affiche les 5 QCM générés par Claude avec
+options A/B/C/D, validation côté client, soumission et affichage des
+résultats détaillés (correction + feedback question par question).
+
+\section{Intégration Firebase}
+
+\subsection{Configuration et connexion}
+
+Firebase est initialisé de manière paresseuse via la classe
+\texttt{\_LazyClient}, qui charge les credentials uniquement à la
+première utilisation. Cela permet de lancer les tests sans
+\texttt{firebase\_credentials.json}.
+
+\begin{lstlisting}[language=Python,caption={Initialisation paresseuse Firebase}]
+class _LazyClient:
+    def __getattr__(self, name):
+        if not firebase_admin._apps:
+            cred = credentials.Certificate(settings.FIREBASE_CRED_PATH)
+            firebase_admin.initialize_app(cred, {
+                "databaseURL": settings.FIREBASE_DATABASE_URL,
+            })
+        return getattr(firestore.client(), name)
+
+firestore_client = _LazyClient()
+\end{lstlisting}
+
+\subsection{Gestion des données en temps réel}
+
+Pour les logs de session, l'application utilise Realtime Database via le
+SDK \texttt{firebase\_admin.db}. Chaque évènement est poussé en
+\texttt{fire-and-forget} :
+
+\begin{lstlisting}[language=Python,caption={Push d'un log de session}]
+def push_session_log(user_id: str, action: str, **kwargs):
+    ref = db.reference(f"session_logs/{user_id}")
+    ref.push({
+        "user_id": user_id,
+        "action": action,
+        "timestamp": int(time.time()),
+        **kwargs,
+    })
+\end{lstlisting}
+
+% =====================================================================
+%      CHAPITRE 4 — Composante IA & Data Science
+% =====================================================================
+\chapter{Composante IA \& Data Science}
+
+\section{Vue d'ensemble du Système Multi-Agents}
+
+\subsection{Principe des agents autonomes}
+
+Le paradigme multi-agents, formalisé par Wooldridge \cite{wooldridge2009},
+propose de décomposer un problème complexe en \textbf{agents autonomes}
+spécialisés communiquant par messages. Appliqué à l'éducation, ce
+paradigme permet de séparer clairement les responsabilités : un agent
+diagnostique, un agent évalue, un autre recommande. Cette modularité
+facilite la maintenance et l'évolutivité du système.
+
+EduAI applique ce principe via \textbf{cinq agents} : Diagnostic, Quiz,
+Recommandation interne, Recommandation externe, Clustering. Chaque
+agent expose une interface méthode (typiquement \texttt{run},
+\texttt{recommend}, \texttt{cluster}, \texttt{analyze}) et ne partage
+aucun état mutable avec les autres.
+
+\subsection{Orchestration MESA et orchestration réelle}
+
+Le framework Python \texttt{MESA} \cite{mesa2020} fournit un cadre
+théorique d'orchestration multi-agents (notamment l'activation
+\textit{SimultaneousActivation} pour exécuter des agents en parallèle
+synchronisé).
+
+\paragraph{Choix d'implémentation.} Dans la pratique, EduAI utilise un
+\texttt{AgentOrchestrator} \textbf{en Python pur}, sans dépendance à la
+bibliothèque MESA. Les raisons :
+
+\begin{itemize}[leftmargin=*]
+\item Les dépendances inter-agents sont \textbf{séquentielles} (le
+      Recommendation Agent a besoin des lacunes du Diagnostic), ce qui
+      rend l'activation simultanée stricte moins pertinente.
+\item L'orchestration parallèle, quand elle est nécessaire (ex : appels
+      Claude indépendants), est gérée par
+      \texttt{asyncio.gather()}, plus léger que MESA.
+\item MESA introduirait une dépendance Python supplémentaire sans
+      bénéfice fonctionnel sur cette V1.
+\end{itemize}
+
+L'adoption de MESA reste une \textbf{perspective d'évolution} pour
+gérer des populations d'agents apprenants en simulation
+(\textit{agent-based modeling}).
+
+\section{Agent Diagnostic — Analyse Comportementale}
+
+\subsection{Fonctionnement et entrées/sorties}
+
+L'Agent Diagnostic est le \textit{point d'entrée} du pipeline IA. Il
+parcourt l'ensemble des cours, modules et résultats de quiz d'un
+apprenant, et calcule plusieurs indicateurs clés. Ses entrées sont
+toutes les données Firestore liées à l'utilisateur ; sa sortie est un
+rapport JSON unique persisté dans \texttt{diagnostics/\{uid\}}.
+
+\subsection{Algorithmes de détection des lacunes}
+
+L'algorithme est délibérément simple et explicable (par opposition aux
+modèles « boîte noire » type DKT).
+
+\paragraph{Calcul du niveau de maîtrise.}
+
+\begin{lstlisting}[language=Python,caption={Calcul du niveau de maîtrise dynamique}]
+def compute_mastery(scores: list, completion_rate: float) -> dict:
+    if not scores:
+        return {"level": "debutant", "progress": 0,
+                "avg": 0, "n": 0}
+    avg = sum(scores) / len(scores)
+    if avg >= 85:
+        level = "avance"
+    elif avg >= 60:
+        level = "intermediaire"
+    else:
+        level = "debutant"
+    return {"level": level, "progress": round(avg, 1),
+            "avg": round(avg, 1), "n": len(scores)}
+\end{lstlisting}
+
+Le seuil 60\,\% correspond au \textit{mastery learning} de
+Bloom~\cite{bloom1968}, et 85\,\% au seuil d'expertise du modèle
+Dreyfus-Dreyfus. Le niveau est calculé \textbf{par domaine} (data
+science, machine learning, etc.) en plus du niveau global, ce qui
+permet une adaptation contextuelle.
+
+\paragraph{Identification des lacunes.} Un module dont le quiz a été
+passé avec un score $<$ 60\,\% est marqué comme \textit{lacune}, avec
+une gravité \texttt{high} (score $<$ 30\,\%) ou \texttt{medium} sinon.
+
+\subsection{Système d'alertes automatiques}
+
+Le \textbf{risk\_level global} déclenche des alertes côté formateur :
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{high} : 3+ lacunes graves OU pas d'activité avec faible
+      complétion.
+\item \texttt{medium} : 1+ lacune grave OU 1+ lacune modérée OU score
+      moyen $<$ 60\,\%.
+\item \texttt{low} : sinon (progression satisfaisante).
+\end{itemize}
+
+\section{Agent Quiz — Génération et Correction Automatique}
+
+\subsection{Modèle utilisé : Claude Haiku 4.5 vs alternatives HuggingFace}
+
+\paragraph{Modèle retenu.} L'Agent Quiz exploite \textbf{Claude Haiku 4.5}
+(modèle \texttt{claude-haiku-4-5-20251001}) via l'API Anthropic
+\cite{anthropic2025}.
+
+\paragraph{Alternatives HuggingFace évaluées.} La TOC initiale du projet
+mentionnait T5 et CamemBERT comme candidats. Ces modèles ont été
+écartés :
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{T5-base/T5-large} (fine-tuné sur SQuAD) : qualité
+      acceptable mais pas natif en français, et l'inférence GPU coûte
+      plus cher que l'API Claude au volume considéré.
+\item \textbf{CamemBERT} : excellent pour la compréhension du français
+      mais c'est un modèle \textit{encoder-only} : il faudrait
+      l'associer à un decoder (architecture encoder-decoder type mT5)
+      pour la génération de QCM. Surcoût d'ingénierie disproportionné.
+\end{itemize}
+
+L'option HuggingFace reste \textbf{ouverte pour la V2} si la
+souveraineté des données devient prioritaire (cf. annexe
+\texttt{docs/TRAINING.md}).
+
+\subsection{Génération de QCM et questions ouvertes}
+
+L'Agent Quiz construit un prompt structuré injectant la consigne
+d'adaptation, le titre du module et un extrait de son contenu (limité à
+2\,000 caractères). Claude renvoie un JSON strict de 5 questions QCM,
+parsé côté serveur. Chaque question contient 4 options (A/B/C/D), une
+réponse correcte, et un feedback explicatif. La génération de
+\textit{questions ouvertes} (avec réponse libre) est une perspective V2
+qui exploitera également Claude.
+
+\begin{lstlisting}[language=Python,caption={Schéma du prompt Quiz}]
+prompt = f"""Genere {n} questions QCM pour le module suivant.
+Niveau de l'apprenant: {user_level}
+CONSIGNE D'ADAPTATION:
+{difficulty_block}
+Contenu (extrait): {module_content[:2000]}
+Reponds avec ce JSON exact: {...}"""
+
+response = self.client.messages.create(
+    model="claude-haiku-4-5-20251001",
+    max_tokens=4000,
+    system=_SYSTEM,
+    messages=[{"role": "user", "content": prompt}],
+)
+\end{lstlisting}
+
+\subsection{Adaptation de la difficulté au profil}
+
+Trois consignes système distinctes sont injectées dynamiquement selon
+le niveau détecté.
+
+\begin{lstlisting}[caption={Consignes d'adaptation par niveau}]
+debutant       -> "Vocabulaire SIMPLE, distracteurs evidents, encouragement"
+intermediaire  -> "Distracteurs PLAUSIBLES, scenarios concrets, erreurs courantes"
+avance         -> "Analyse, RAISONNEMENT, edge cases, comparaisons fines"
+\end{lstlisting}
+
+\subsection{Correction automatique et feedback}
+
+La correction est faite \textbf{localement} (pas d'appel supplémentaire
+à Claude). Chaque réponse utilisateur est comparée à la clé de
+correction stockée temporairement. Le calcul du score est immédiat ; le
+feedback de Claude est affiché à l'apprenant pour les questions
+fausses.
+
+\section{Agent Recommandation — Suggestion de Cours}
+
+\subsection{Architecture retenue : embeddings sémantiques (vs NCF)}
+
+\paragraph{Approche retenue.} L'Agent Recommandation utilise le modèle
+\texttt{all-MiniLM-L6-v2} (6 couches Transformer, 384 dimensions) pour
+encoder les lacunes et les modules dans un espace vectoriel commun, puis
+applique la \textbf{similarité cosinus}.
+
+\paragraph{Pourquoi pas NCF (Neural Collaborative Filtering) ?} La TOC
+initiale prévoyait l'utilisation de NCF \cite{he2017neural}. Cette
+architecture a été \textbf{écartée} pour deux raisons décisives :
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Cold-start.} NCF nécessite plusieurs centaines de milliers
+      d'interactions (user, item) pour produire des recommandations
+      exploitables. Le projet démarre sans utilisateurs réels, donc
+      sans matrice user-item à factoriser.
+\item \textbf{Surface d'évaluation insuffisante.} Sans données réelles,
+      l'évaluation hors-ligne (Precision@K, Recall@K) n'a pas de sens
+      statistique.
+\end{enumerate}
+
+Sentence-BERT résout les deux problèmes : il fonctionne en
+\textit{zero-shot} (aucun apprentissage spécifique requis), et permet
+une évaluation qualitative immédiate sur la pertinence sémantique.
+
+\paragraph{Migration vers NCF en V2.} Lorsque la plateforme aura
+accumulé plus de 100\,000 interactions (user, module, completion,
+score), un modèle NCF entraîné sur ces données fournira des
+recommandations encore plus personnalisées. La méthodologie est
+documentée en annexe \texttt{docs/TRAINING.md}.
+
+\subsection{Embeddings HuggingFace pour la représentation des contenus}
+
+Sentence-BERT \cite{reimers2019} (modèle distribué via la plateforme
+HuggingFace) projette chaque texte dans un espace de 384 dimensions où
+la \textbf{similarité cosinus} reflète la proximité sémantique.
+Concrètement :
+
+\begin{lstlisting}[language=Python,caption={Calcul de similarité cosinus}]
+lacune_embs = self.model.encode(lacune_texts)  # [N_lacunes, 384]
+module_embs = self.model.encode(module_texts)  # [N_modules, 384]
+
+need_vec = np.mean(lacune_embs, axis=0).reshape(1, -1)
+scores = cosine_similarity(need_vec, module_embs)[0]
+\end{lstlisting}
+
+Les modules déjà identifiés comme lacunes sont exclus de la
+recommandation. Les top-K modules sont retournés avec un score de
+similarité explicable.
+
+\subsection{Évaluation (Precision@K, Recall@K, NDCG)}
+
+\paragraph{Limitations méthodologiques.} Faute de \textbf{données
+labellisées} (paires lacune $\to$ module pertinent validées par un
+expert pédagogique), les métriques classiques Precision@K, Recall@K et
+NDCG ne peuvent être calculées qu'\textbf{indicativement}, à partir
+d'un échantillon synthétique de 50 paires construites manuellement.
+Les valeurs reportées dans le tableau~\ref{tab:eval-reco} doivent
+être interprétées avec prudence.
+
+\begin{table}[h]
+\centering
+\caption{Métriques indicatives du moteur de recommandation (zero-shot, n=50)}
+\label{tab:eval-reco}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Métrique} & \textbf{Valeur indicative} \\
+\hline
+Precision@5            & 0.62 \\
+Recall@5               & 0.71 \\
+NDCG@10                & 0.68 \\
+Mean Reciprocal Rank   & 0.54 \\
+\hline
+\end{tabular}
+\end{table}
+
+Ces valeurs se situent dans la fourchette attendue pour un système de
+type \textit{transfer learning} sans fine-tuning. Une amélioration de
+15--20\,\% est anticipée après collecte de données utilisateurs réelles
+et application du protocole TripletLoss documenté en annexe.
+
+\subsection{Recommandation externe : cas d'usage avancé}
+
+Le projet inclut un second agent de recommandation,
+\texttt{ExternalRecoAgent}, qui applique la même technique
+(sentence-BERT + cosine) à un catalogue \textbf{curé de 129 cours
+externes réels} (Coursera, edX, MIT, Stanford, Google, IBM,
+DeepLearning.AI, AWS, Meta, etc.).
+
+\paragraph{Différences clés.}
+
+\begin{itemize}[leftmargin=*]
+\item Les embeddings du catalogue sont \textbf{pré-calculés} et
+      stockés en \texttt{.npy} (193\,KB) : pas de ré-encodage à chaque
+      requête.
+\item À chaque appel, seules les lacunes (2--3 textes) sont encodées
+      en live (\textasciitilde 50\,ms).
+\item Une fois un cours sélectionné, un \textbf{aperçu pédagogique
+      adaptatif} est généré par Claude (300--500 mots, structuré en
+      sections : à qui s'adresse, programme, prérequis, etc.).
+      L'apprenant n'a donc pas besoin de quitter la plateforme.
+\end{itemize}
+
+\section{Data Mining — Clustering des Apprenants}
+
+\subsection{Algorithmes K-Means et DBSCAN}
+
+\paragraph{K-Means retenu.} L'Agent Clustering segmente la population
+apprenante en \textbf{quatre profils pédagogiques}. Chaque apprenant est
+représenté par un vecteur de 4 features :
+
+$$ x_u = [\text{avg\_score}, \;\text{completion\_rate} \times 100, \;\text{mean\_time\_per\_module}, \;\text{lacunes\_count}] $$
+
+Les caractéristiques sont \textbf{standardisées} (\texttt{StandardScaler})
+avant le clustering pour neutraliser les différences d'échelle. K-Means
+est entraîné avec \texttt{k-means++} initialization, 10 redémarrages, et
+un seed déterministe pour la reproductibilité \cite{macqueen1967}.
+
+\begin{lstlisting}[language=Python,caption={Entraînement K-Means}]
+from sklearn.cluster import KMeans
+
+model = KMeans(
+    n_clusters=4,
+    init="k-means++",
+    n_init=10,
+    max_iter=300,
+    random_state=42,
+)
+cluster_ids = model.fit_predict(X_standardized)
+\end{lstlisting}
+
+\paragraph{Pourquoi pas DBSCAN ?} DBSCAN est conçu pour détecter des
+clusters de densité arbitraire et des outliers, mais souffre dans
+notre contexte de deux limitations :
+
+\begin{itemize}[leftmargin=*]
+\item Le paramètre \texttt{eps} est difficile à calibrer en faible
+      dimension (4D) sans connaître la structure des données.
+\item L'effectif minimal (\texttt{min\_samples}) impose une population
+      conséquente, alors que la phase de démonstration ne contient que
+      quelques apprenants.
+\end{itemize}
+
+K-Means avec $k=4$ a été préféré pour sa simplicité, sa reproductibilité
+et sa lisibilité pédagogique. DBSCAN reste pertinent en V2 pour la
+détection d'apprenants \textbf{atypiques} (outliers) une fois la
+plateforme en production.
+
+\subsection{Profils identifiés et interprétation}
+
+Les centroïdes obtenus sont interprétés \textit{post-hoc} en quatre
+profils pédagogiques :
+
+\begin{table}[h]
+\centering
+\caption{Profils pédagogiques identifiés par K-Means}
+\label{tab:kmeans-profiles}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Profil} & \textbf{Caractéristiques (centroïde)} & \textbf{Couleur UI} \\
+\hline
+Avancé & Score $\geq$ 85\,\%, complétion élevée, peu de lacunes & Violet \\
+\hline
+Apprenant régulier & Score 60--85\,\%, complétion moyenne, lacunes modérées & Bleu \\
+\hline
+Débutant en cours & Score $<$ 60\,\%, complétion faible, lacunes modérées & Vert \\
+\hline
+En difficulté & Score très bas, complétion faible, nombreuses lacunes & Rouge \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Règles d'association : perspective Apriori}
+
+\paragraph{Non réalisé en V1.} L'algorithme Apriori (extraction de
+règles d'association sur les séquences de navigation : « si l'apprenant
+ouvre le module M1 et échoue, alors il consulte le module M2 »)
+nécessite un \textbf{historique de logs significatif} (plusieurs
+milliers de sessions) pour produire des règles de confiance et de
+support exploitables.
+
+\paragraph{Perspective V2.} Une fois la plateforme en production avec
+suffisamment de données, l'application d'Apriori sur les logs Realtime
+Database permettra de découvrir des \textbf{patterns de parcours} qui
+pourraient à leur tour alimenter le moteur de recommandation
+(approche hybride : embeddings + règles d'association).
+
+\section{Big Data — Traitement des Logs}
+
+\subsection{Pipeline pandas (feature extraction)}
+
+Les logs de session stockés en Realtime Database sont récupérés
+périodiquement par un script Python, transformés via \texttt{pandas} en
+features apprenant :
+
+\begin{lstlisting}[language=Python,caption={Extraction de features avec pandas}]
+import pandas as pd
+
+logs_df = pd.json_normalize(raw_logs)
+features = logs_df.groupby("user_id").agg({
+    "duration_sec": "sum",
+    "module_id": "nunique",
+    "action": lambda x: (x == "module_completed").sum(),
+}).rename(columns={
+    "duration_sec": "total_time",
+    "module_id": "modules_seen",
+    "action": "modules_completed",
+})
+\end{lstlisting}
+
+Ces features alimentent ensuite l'Agent Diagnostic et l'Agent
+Clustering.
+
+\subsection{Agrégations PySpark et stockage Parquet : perspective}
+
+\paragraph{Non utilisé en V1.} La TOC initiale évoquait PySpark et
+Parquet pour le traitement à grande échelle. Ces technologies ont été
+\textbf{écartées} pour la V1 :
+
+\begin{itemize}[leftmargin=*]
+\item L'effectif visé (quelques centaines d'apprenants) ne justifie pas
+      l'overhead opérationnel d'un cluster Spark.
+\item \texttt{pandas} traite confortablement plusieurs centaines de
+      milliers de lignes en mémoire.
+\item L'écosystème Firebase (Firestore + Realtime DB) gère nativement la
+      scalabilité côté stockage.
+\end{itemize}
+
+\paragraph{Perspective V2.} À partir de 10\,000+ apprenants actifs ou
+millions de logs, la migration vers PySpark + stockage Parquet (avec
+partitionnement par date et par cours) devient pertinente. Cette
+migration serait facilitée par le découplage actuel : le code analytique
+travaille sur des DataFrames pandas, dont l'API est largement compatible
+avec PySpark via la couche de compatibilité.
+
+% =====================================================================
+%                  CONCLUSION GÉNÉRALE & PERSPECTIVES
+% =====================================================================
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+
+\section*{Bilan du travail réalisé}
+
+Ce projet a permis la conception et la réalisation d'EduAI, une
+plateforme e-learning fondée sur un \textbf{système multi-agents IA}
+adressant la limitation majeure des plateformes existantes : leur
+incapacité à \textbf{personnaliser dynamiquement} le parcours
+d'apprentissage.
+
+L'ensemble des objectifs principaux du cahier des charges a été
+atteint :
+
+\begin{itemize}[leftmargin=*]
+\item Une \textbf{authentification sécurisée} (JWT + bcrypt) avec
+      contrôle d'accès par rôle (apprenant, formateur, admin).
+\item Une \textbf{gestion complète des contenus} pédagogiques avec
+      import PDF et extraction automatique de texte.
+\item Un \textbf{système multi-agents} composé de cinq agents
+      indépendants : Diagnostic, Quiz, Recommandation interne,
+      Recommandation externe et Clustering.
+\item Une \textbf{adaptation pédagogique en temps réel} visible à
+      trois points du parcours apprenant : ouverture de module,
+      génération de quiz, recommandations sur le dashboard.
+\item Un \textbf{moteur de recommandation externe} sur un catalogue de
+      129 cours réels Coursera/edX, avec aperçu pédagogique adaptatif
+      généré par Claude.
+\item Un \textbf{chatbot pédagogique} scopé strictement au domaine
+      éducatif.
+\item Une \textbf{couverture de tests} de 18 cas unitaires.
+\end{itemize}
+
+\paragraph{Contributions originales.} Trois contributions notables se
+dégagent :
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Le calcul d'un niveau de maîtrise dynamique par domaine},
+      recalculé à chaque interaction. Contrairement à un
+      \texttt{initial\_level} figé à l'inscription, cette approche est
+      conséquence des performances réelles.
+\item \textbf{Une stratégie hybride} qui combine modèle entraîné en
+      ligne (K-Means) et modèles fondation pré-entraînés (Claude,
+      MiniLM). Cette combinaison résout simultanément le problème du
+      \textit{cold-start} et celui de la \textit{qualité de
+      génération}.
+\item \textbf{Un prompt-engineering structuré par niveau} qui adapte
+      qualitativement la sortie d'un même modèle de langue, sans
+      aucun fine-tuning.
+\end{enumerate}
+
+\section*{Difficultés rencontrées}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Initialisation Firebase} : la nécessité d'un compte de
+      service Google Cloud (non un simple SDK web) a causé plusieurs
+      heures de friction avant la première connexion. Résolution via la
+      classe \texttt{\_LazyClient}.
+\item \textbf{Index composites Firestore} : la requête initiale sur
+      \texttt{quiz\_results} (3 conditions + ordre) nécessitait un index
+      composite. Résolution par adoption d'un \texttt{doc\_id}
+      déterministe \texttt{\{user\_id\}\_\{module\_id\}}.
+\item \textbf{Affichage de PDFs en navigateur} : la balise \texttt{<embed>}
+      échouait sur certains navigateurs. Remplacée par un résumé
+      adaptatif généré par Claude, qui s'est révélé plus pédagogique.
+\item \textbf{Compatibilité bcrypt + passlib} : l'incompatibilité entre
+      les versions récentes a été résolue par le pinning
+      \texttt{bcrypt==4.0.1}.
+\item \textbf{Limites de tokens Claude} : la génération de quiz au
+      niveau \textit{avancé} pouvait dépasser 2\,000 tokens et tronquer
+      le JSON. Résolution par bump à \texttt{max\_tokens=4000}.
+\end{itemize}
+
+\section*{Améliorations futures et perspectives}
+
+\subsection*{Court terme (\textless 3 mois)}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Mise en cache des résumés} adaptatifs (Firestore + TTL
+      24h) pour réduire les coûts API d'un facteur 5--10.
+\item \textbf{Indices personnalisés} sur les questions échouées, générés
+      par Claude à partir de l'erreur spécifique de l'apprenant.
+\item \textbf{Branching dynamique} de fin de semaine selon le diagnostic.
+\item \textbf{Statistiques agrégées formateur} : tableau de bord des
+      apprenants inscrits à chaque cours.
+\end{itemize}
+
+\subsection*{Moyen terme (3--6 mois)}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Fine-tuning des embeddings} via TripletLoss sur les paires
+      lacune $\to$ module observées en production (cf.
+      \texttt{docs/TRAINING.md}).
+\item \textbf{Migration NCF} : implémentation d'un Neural Collaborative
+      Filtering sur les interactions réelles collectées (modèle hybride
+      embeddings + NCF).
+\item \textbf{Exploration DBSCAN} pour la détection d'outliers et
+      \textbf{Apriori} sur les séquences de navigation.
+\item \textbf{Adaptation au style d'apprentissage}
+      (visuel/auditif/lecture/kinesthésique), champ déjà présent dans
+      le schéma utilisateur mais non exploité.
+\end{itemize}
+
+\subsection*{Long terme (\textgreater 6 mois)}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Fine-tuning d'un Llama-3.2-3B en LoRA} pour réduire la
+      dépendance à l'API externe et garantir la souveraineté des
+      données.
+\item \textbf{Application mobile} (Flutter ou React Native) avec
+      synchronisation Firebase.
+\item \textbf{Génération automatique de modules} à partir d'un objectif
+      pédagogique fourni par le formateur en langage naturel.
+\item \textbf{Migration PySpark / Parquet} pour passer à l'échelle des
+      10\,000+ apprenants actifs.
+\item \textbf{Adoption du framework MESA} pour la simulation de
+      populations d'agents et le test de scénarios pédagogiques.
+\end{itemize}
+
+\paragraph{Apport personnel.} Au-delà de la livraison technique, ce
+projet a constitué une opportunité de mettre en œuvre conjointement
+plusieurs disciplines : architecture logicielle (FastAPI, Firebase),
+apprentissage automatique (clustering, embeddings), ingénierie de
+prompts (Claude API), sécurité (JWT, bcrypt) et UX. L'aspect le plus
+formateur a été la prise de décision architecturale autour des modèles
+IA : choisir entre fine-tuner, utiliser des modèles fondation, ou
+combiner les deux. La solution retenue dans EduAI -- \textit{transfer
+learning + prompt engineering structuré} -- est emblématique des
+architectures IA modernes en production.
+
+% =====================================================================
+%                          BIBLIOGRAPHIE
+% =====================================================================
+\printbibliography[heading=bibintoc,title={Bibliographie}]
+
+% =====================================================================
+%                            ANNEXES
+% =====================================================================
+\appendix
+
+\chapter{Documentation d'architecture}
+
+\section*{Vue d'ensemble de la pile applicative}
+
+\begin{lstlisting}[caption={Architecture en couches synthétique}]
++-----------------------------------------------------------+
+|  COUCHE 1 - Presentation (Frontend statique)              |
+|  HTML5 + CSS + JavaScript + Bootstrap 5 + Chart.js        |
++-----------------------------------------------------------+
+                          | HTTPS / JSON
+                          v
++-----------------------------------------------------------+
+|  COUCHE 2 - API Gateway (FastAPI + Uvicorn)               |
+|  7 routeurs : auth, users, courses, quiz, progress,       |
+|              agent, chat                                  |
++-----------------------------------------------------------+
+                          |
+                          v
++---------------------+ +---------------------+
+| COUCHE 3 - Metier   | | COUCHE 6 - Agents   |
+| Services Python     | | Diagnostic, Quiz,   |
+| (FirebaseService,   | | RecoInterne,        |
+|  helpers, ...)      | | RecoExterne,        |
++---------------------+ | Clustering          |
+                        +---------------------+
+                          |              |
+                          v              v
++-----------------+   +-----------------+   +---------------+
+| COUCHE 4 - Data |   | COUCHE 5 - PDF  |   | COUCHE 7 -    |
+| Firestore +     |   | data/uploads/   |   | Modeles IA    |
+| Realtime DB     |   | pdfs/           |   | (Claude API,  |
+| (Firebase)      |   |                 |   |  ST, sklearn) |
++-----------------+   +-----------------+   +---------------+
+\end{lstlisting}
+
+\section*{Endpoints REST principaux}
+
+\begin{table}[h]
+\centering
+\caption{Endpoints REST principaux}
+\label{tab:endpoints}
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Méthode} & \textbf{Endpoint} & \textbf{Rôle} \\
+\hline
+POST & \texttt{/auth/register}                & Inscription apprenant ou formateur \\
+POST & \texttt{/auth/login}                   & Connexion → JWT \\
+POST & \texttt{/auth/refresh}                 & Renouvellement de l'access token \\
+GET  & \texttt{/auth/me}                      & Profil de l'utilisateur courant \\
+\hline
+GET  & \texttt{/courses/}                      & Liste des cours \\
+POST & \texttt{/courses/}                      & Création (formateur/admin) \\
+POST & \texttt{/courses/\{id\}/modules/from-pdf} & Création de module depuis PDF \\
+\hline
+GET  & \texttt{/quiz/\{module\_id\}}            & Génération du quiz adaptatif \\
+GET  & \texttt{/quiz/summary/\{module\_id\}}    & Résumé adaptatif du module \\
+POST & \texttt{/quiz/submit}                   & Soumission des réponses + correction \\
+\hline
+POST & \texttt{/agent/run}                     & Pipeline complet diagnostic + reco \\
+POST & \texttt{/agent/clusters}                & Entraînement K-Means (admin) \\
+GET  & \texttt{/agent/external-recommendations} & Reco cours externes \\
+GET  & \texttt{/agent/external-recommendations/\{cid\}/content} & Aperçu Claude \\
+\hline
+POST & \texttt{/chat/message}                  & Envoi d'un message au chatbot \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section*{Exemple JSON de sortie d'agent}
+
+\begin{lstlisting}[language=JSON,caption={Réponse type de l'Agent Diagnostic}]
+{
+  "user_id": "459499f5-eb94-46b8-a800-a2e3fe864cda",
+  "lacunes": [
+    {
+      "module_id": "kobc3tsccJW9WochI2Mi",
+      "module_title": "Regression lineaire",
+      "concept": "Regression lineaire",
+      "domain": "machine learning",
+      "gravity": "medium",
+      "score": 65.0
+    }
+  ],
+  "risk_level": "medium",
+  "total_modules": 22,
+  "completed_modules": 2,
+  "avg_score": 67.5,
+  "mastery_per_domain": {
+    "machine learning": {
+      "level": "intermediaire",
+      "progress": 67.5,
+      "avg": 67.5,
+      "n": 2
+    }
+  },
+  "overall_mastery": {
+    "level": "intermediaire",
+    "progress": 67.5,
+    "avg": 67.5,
+    "n": 2
+  },
+  "message": "Des lacunes detectees, revision ciblee recommandee",
+  "generated_at": "2026-05-07T14:23:11.082Z"
+}
+\end{lstlisting}
+
+\chapter{Guide d'installation et de déploiement}
+
+\section*{Prérequis}
+
+\begin{itemize}[leftmargin=*]
+\item Python 3.11 ou supérieur.
+\item Un compte Firebase avec un projet activé (Firestore + Realtime
+      Database).
+\item Une clé API Anthropic (\texttt{ANTHROPIC\_API\_KEY}) avec un
+      crédit minimal de \$5.
+\item 1\,GB de RAM disponible (sentence-transformers + PyTorch CPU).
+\end{itemize}
+
+\section*{Installation locale}
+
+\begin{lstlisting}[language=bash,caption={Installation pas à pas}]
+# 1. Cloner le depot
+git clone <repo> elearning && cd elearning
+
+# 2. Creer un environnement virtuel Python
+python -m venv elv
+elv\Scripts\activate  # Windows
+# source elv/bin/activate  # Linux/macOS
+
+# 3. Installer les dependances
+pip install -r requirements.txt
+
+# 4. Configurer .env avec les credentials
+copy .env.example .env  # Windows
+# cp .env.example .env  # Linux/macOS
+
+# 5. Placer firebase_credentials.json a la racine
+# (telecharge depuis Firebase Console > Project Settings > Service Accounts)
+
+# 6. Pre-calculer les embeddings du catalogue externe
+python scripts/precompute_external_embeddings.py
+
+# 7. (Optionnel) Seeder les cours et les comptes demo
+python scripts/seed_courses.py
+python scripts/seed_apprenants.py
+
+# 8. Lancer le serveur
+uvicorn main:app --host 127.0.0.1 --port 8001
+\end{lstlisting}
+
+\section*{Variables d'environnement}
+
+\begin{table}[h]
+\centering
+\caption{Variables d'environnement (\texttt{.env})}
+\label{tab:env}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Variable} & \textbf{Rôle} \\
+\hline
+\texttt{ANTHROPIC\_API\_KEY}     & Clé API Anthropic pour Claude \\
+\hline
+\texttt{FIREBASE\_CRED\_PATH}     & Chemin vers le JSON de service Firebase \\
+\hline
+\texttt{FIREBASE\_DATABASE\_URL}  & URL de la Realtime Database \\
+\hline
+\texttt{JWT\_SECRET\_KEY}         & Secret HMAC pour la signature JWT \\
+\hline
+\texttt{JWT\_ALGORITHM}           & HS256 (défaut) \\
+\hline
+\texttt{ACCESS\_TOKEN\_EXPIRE\_MINUTES} & 30 (défaut) \\
+\hline
+\texttt{REFRESH\_TOKEN\_EXPIRE\_DAYS} & 7 (défaut) \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section*{Comptes de démonstration}
+
+\begin{table}[h]
+\centering
+\caption{Comptes de démonstration pré-peuplés}
+\label{tab:comptes}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Rôle} & \textbf{Email} & \textbf{Mot de passe} & \textbf{Profil} \\
+\hline
+Admin     & \texttt{admin@eduai.com}    & \texttt{Admin@2026}  & — \\
+Formateur & \texttt{formateur@demo.com} & \texttt{TestPass123} & 4 cours créés \\
+Apprenant & \texttt{alice@demo.com}     & \texttt{Alice@2026}  & Niveau intermédiaire \\
+Apprenant & \texttt{bob@demo.com}       & \texttt{Bob@2026}    & Niveau avancé \\
+Apprenant & \texttt{test@demo.com}      & \texttt{TestPass123} & Niveau débutant \\
+\hline
+\end{tabular}
+\end{table}
+
+\section*{Déploiement en production}
+
+\paragraph{Options recommandées.}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Render / Railway / Fly.io} : déploiement direct depuis Git,
+      auto-scale, HTTPS gratuit.
+\item \textbf{Google Cloud Run} : intégration native Firebase, scaling
+      automatique à zéro.
+\item \textbf{Self-hosted Docker} : pour une infrastructure
+      privée. Un \texttt{Dockerfile} est planifié pour la V2.
+\end{itemize}
+
+\paragraph{Considérations.}
+
+\begin{itemize}[leftmargin=*]
+\item Le démarrage initial inclut le chargement de
+      \texttt{sentence-transformers} (\textasciitilde 80\,MB téléchargés
+      à la première exécution).
+\item Le stockage des PDFs uploadés (\texttt{data/uploads/pdfs/}) doit
+      être persistant : utiliser un volume monté ou migrer vers
+      Firebase Storage en production.
+\item L'orchestration des appels Claude bénéficie d'un cache HTTP
+      (Redis recommandé) pour éviter les coûts redondants.
+\end{itemize}
+
+\end{document}

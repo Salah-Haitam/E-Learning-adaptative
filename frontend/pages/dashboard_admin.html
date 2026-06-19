@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — EduAI</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="brand"><i class="fas fa-graduation-cap"></i><div>Edu<span>AI</span></div></div>
+    <nav>
+      <a href="/pages/dashboard_admin.html" class="active"><i class="fas fa-home"></i> Tableau de bord</a>
+      <a href="/pages/cours.html"><i class="fas fa-book-open"></i> Cours</a>
+    </nav>
+    <div class="user-info"><strong data-user-name>Chargement…</strong><span data-user-role></span></div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <div class="eyebrow">Espace administrateur</div>
+        <h2>Bonjour, <span data-user-firstname>admin</span></h2>
+      </div>
+      <div class="d-flex gap-2 align-items-center">
+        <button class="icon-btn" onclick="toggleTheme()" title="Changer de thème">
+          <span data-theme-icon>☀</span>
+        </button>
+        <button class="btn btn-sm btn-outline-danger" onclick="logout()"><i class="fas fa-sign-out-alt me-1"></i>Déconnexion</button>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-card"><div class="icon blue"><i class="fas fa-users"></i></div>
+            <div><div class="value" id="stat-users">—</div><div class="label">Utilisateurs</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card"><div class="icon green"><i class="fas fa-user-graduate"></i></div>
+            <div><div class="value" id="stat-apprenants">—</div><div class="label">Apprenants</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card"><div class="icon orange"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div><div class="value" id="stat-formateurs">—</div><div class="label">Formateurs</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card"><div class="icon purple"><i class="fas fa-book"></i></div>
+            <div><div class="value" id="stat-courses">—</div><div class="label">Cours publiés</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users table -->
+      <div class="card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-600 mb-0"><i class="fas fa-users text-primary me-2"></i>Gestion des utilisateurs</h6>
+          <input type="text" id="user-search" class="form-control form-control-sm" placeholder="Rechercher…" style="width:200px">
+        </div>
+        <div class="table-responsive">
+          <table class="table table-clean table-hover">
+            <thead>
+              <tr>
+                <th>Utilisateur</th>
+                <th>Rôle</th>
+                <th>ID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-table">
+              <tr><td colspan="4" class="text-center text-muted py-4">Chargement…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Clustering / Segmentation -->
+      <div class="card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-600 mb-0"><i class="fas fa-project-diagram text-primary me-2"></i>Segmentation des apprenants (K-Means)</h6>
+          <button class="btn btn-sm btn-outline-primary" id="btn-run-clusters" onclick="runClusters()">
+            <i class="fas fa-play me-1"></i>Exécuter le clustering
+          </button>
+        </div>
+        <div id="clusters-status" class="text-muted small mb-3">Cliquez sur "Exécuter" pour lancer K-Means sur la population apprenants en temps réel.</div>
+        <div id="clusters-summary" class="row g-2 mb-3"></div>
+        <div id="clusters-users" class="table-responsive" style="display:none">
+          <table class="table table-clean table-sm">
+            <thead><tr><th>Apprenant</th><th>Profil</th><th>Score moyen</th><th>Complétion</th><th>Lacunes</th><th>Niveau</th></tr></thead>
+            <tbody id="clusters-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Courses overview -->
+      <div class="card">
+        <h6 class="fw-600 mb-3"><i class="fas fa-book text-primary me-2"></i>Aperçu des cours</h6>
+        <div id="courses-overview" class="row g-2">
+          <p class="text-muted small">Chargement…</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script>
+const user = requireRole('admin');
+if (user) {
+  fillUserInfo(user);
+  loadDashboard();
+}
+
+let allUsers = [];
+
+async function loadDashboard() {
+  try {
+    const [users, courses] = await Promise.all([
+      usersAPI.list(),
+      coursesAPI.list(),
+    ]);
+    allUsers = users || [];
+
+    const apprenants = allUsers.filter(u => u.role === 'apprenant');
+    const formateurs = allUsers.filter(u => u.role === 'formateur');
+
+    document.getElementById('stat-users').textContent = allUsers.length;
+    document.getElementById('stat-apprenants').textContent = apprenants.length;
+    document.getElementById('stat-formateurs').textContent = formateurs.length;
+    document.getElementById('stat-courses').textContent = (courses || []).length;
+
+    renderUsersTable(allUsers);
+
+    // Courses overview
+    const coursesEl = document.getElementById('courses-overview');
+    coursesEl.innerHTML = (courses || []).slice(0, 6).map(c => `
+      <div class="col-md-4">
+        <div class="d-flex align-items-center gap-2 p-2 border rounded">
+          <div class="icon" style="width:36px;height:36px;border-radius:8px;background:#dbeafe;color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas fa-book"></i></div>
+          <div class="min-w-0">
+            <div class="fw-500 small text-truncate">${c.title}</div>
+            <small class="text-muted">${c.domain}</small>
+          </div>
+        </div>
+      </div>`).join('') || '<p class="text-muted small">Aucun cours.</p>';
+
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function renderUsersTable(users) {
+  const tbody = document.getElementById('users-table');
+  if (!users.length) {
+    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Aucun utilisateur</td></tr>';
+    return;
+  }
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td>
+        <div class="fw-500">${u.full_name}</div>
+        <small class="text-muted">${u.email}</small>
+      </td>
+      <td>
+        <span class="badge ${u.role === 'admin' ? 'bg-danger' : u.role === 'formateur' ? 'bg-warning text-dark' : 'bg-primary'}">${u.role}</span>
+      </td>
+      <td><small class="text-muted font-monospace">${u.uid.slice(0, 8)}…</small></td>
+      <td>
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteUser('${u.uid}', '${u.full_name}')">
+          <i class="fas fa-trash"></i>
+        </button>
+      </td>
+    </tr>`).join('');
+}
+
+async function deleteUser(uid, name) {
+  if (!confirm(`Supprimer l'utilisateur "${name}" ?`)) return;
+  try {
+    await usersAPI.delete(uid);
+    allUsers = allUsers.filter(u => u.uid !== uid);
+    renderUsersTable(allUsers);
+    document.getElementById('stat-users').textContent = allUsers.length;
+  } catch (e) {
+    alert(e.detail || 'Erreur suppression');
+  }
+}
+
+const CLUSTER_COLORS = {
+  'Avancé':              '#7c3aed',
+  'Apprenant régulier':  '#3b82f6',
+  'Débutant en cours':   '#22c55e',
+  'En difficulté':       '#ef4444',
+};
+
+function renderClusters(data) {
+  const status = document.getElementById('clusters-status');
+  status.textContent = `K-Means entraîné sur ${data.n_users} apprenants — ${data.n_clusters} clusters — inertie ${data.inertia?.toFixed(2)}`;
+
+  const summary = document.getElementById('clusters-summary');
+  summary.innerHTML = (data.clusters || []).map(c => {
+    const color = CLUSTER_COLORS[c.label] || '#6b7280';
+    return `
+      <div class="col-md-3">
+        <div class="card" style="border-left:4px solid ${color}">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="fw-600" style="color:${color}">${c.label}</div>
+              <small class="text-muted">Cluster #${c.cluster_id}</small>
+            </div>
+            <span class="badge" style="background:${color};color:#fff">${c.size} apprenants</span>
+          </div>
+          <hr class="my-2">
+          <div class="small">
+            <div>Score moyen : <strong>${c.avg_score_avg}%</strong></div>
+            <div>Complétion : <strong>${c.completion_avg}%</strong></div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const tbody = document.getElementById('clusters-users-tbody');
+  tbody.innerHTML = (data.users || []).map(u => {
+    const color = CLUSTER_COLORS[u.cluster_label] || '#6b7280';
+    return `<tr>
+      <td><strong>${u.full_name}</strong><br><small class="text-muted">${u.email}</small></td>
+      <td><span class="badge" style="background:${color};color:#fff">${u.cluster_label}</span></td>
+      <td>${u.avg_score}%</td>
+      <td>${u.completion_rate}%</td>
+      <td>${u.lacunes_count}</td>
+      <td><span class="badge bg-light text-dark border">${u.mastery_level}</span></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('clusters-users').style.display = (data.users || []).length ? 'block' : 'none';
+}
+
+async function runClusters() {
+  const btn = document.getElementById('btn-run-clusters');
+  const status = document.getElementById('clusters-status');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px"></span> Entraînement…';
+  status.textContent = 'Entraînement K-Means en cours…';
+  try {
+    const data = await agentAPI.runClusters();
+    renderClusters(data);
+  } catch (e) {
+    status.textContent = 'Erreur : ' + (e.detail || 'inconnue');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-play me-1"></i>Exécuter le clustering';
+  }
+}
+
+// Try to load existing clustering on page load
+agentAPI.getClusters().then(renderClusters).catch(() => {});
+
+document.getElementById('user-search')?.addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  renderUsersTable(allUsers.filter(u =>
+    u.full_name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || u.role.includes(q)
+  ));
+});
+</script>
+</body>
+</html>

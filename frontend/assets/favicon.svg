@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a2d5c"/>
+      <stop offset="100%" stop-color="#4fa3ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- Graduation cap -->
+  <path fill="#ffffff" d="M32 16 L54 26 L32 36 L10 26 Z"/>
+  <path fill="#ffffff" d="M20 30 L20 41 C20 44 26 47 32 47 C38 47 44 44 44 41 L44 30 L32 36 Z" opacity="0.95"/>
+  <!-- Tassel -->
+  <line x1="50" y1="27" x2="50" y2="40" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="50" cy="42" r="2.5" fill="#ffffff"/>
+</svg>

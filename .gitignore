@@ -1,0 +1,58 @@
+# ─── Secrets & environment ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+firebase-service-account*.json
+serviceAccount*.json
+
+# ─── Python ────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ─── Virtual environments ──────────────────────────────
+elv/
+venv/
+env/
+.venv/
+ENV/
+
+# ─── IDE & editor ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Claude / agents tooling ───────────────────────────
+.claude/
+.agents/
+.superpowers/
+skills-lock.json
+
+# ─── User-uploaded content ─────────────────────────────
+data/uploads/
+data/external_courses_embeddings.npy
+
+# ─── Generated outputs ─────────────────────────────────
+*.docx
+generate_*.py
+login-demo.html
+
+# ─── Logs ──────────────────────────────────────────────
+*.log
+logs/
+
+# ─── OS ────────────────────────────────────────────────
+desktop.ini

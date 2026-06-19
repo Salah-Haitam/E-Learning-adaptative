@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Tableau de Bord — EduAI</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand"><i class="fas fa-graduation-cap"></i><div>Edu<span>AI</span></div></div>
+    <nav>
+      <a href="/pages/dashboard_apprenant.html" class="active"><i class="fas fa-home"></i> Tableau de bord</a>
+      <a href="/pages/cours.html"><i class="fas fa-book-open"></i> Mes cours</a>
+      <a href="/pages/cours_externes.html"><i class="fas fa-globe"></i> Cours en ligne</a>
+      <a href="#" onclick="runAgent()"><i class="fas fa-robot"></i> Analyser mon profil</a>
+    </nav>
+    <div class="user-info">
+      <strong data-user-name>Chargement…</strong>
+      <span data-user-role></span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <div class="eyebrow">Bienvenue de retour</div>
+        <h2>Bonjour, <span data-user-firstname>apprenant</span></h2>
+      </div>
+      <div class="d-flex gap-2 align-items-center">
+        <button class="icon-btn" onclick="toggleTheme()" title="Changer de thème">
+          <span data-theme-icon>☀</span>
+        </button>
+        <button class="btn btn-sm btn-outline-danger" onclick="logout()"><i class="fas fa-sign-out-alt me-1"></i>Déconnexion</button>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <!-- Stats row -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="icon blue"><i class="fas fa-book"></i></div>
+            <div><div class="value" id="stat-courses">—</div><div class="label">Cours inscrits</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="icon green"><i class="fas fa-check-circle"></i></div>
+            <div><div class="value" id="stat-modules">—</div><div class="label">Modules complétés</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="icon orange"><i class="fas fa-star"></i></div>
+            <div><div class="value" id="stat-score">—</div><div class="label">Score moyen</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="icon purple"><i class="fas fa-clock"></i></div>
+            <div><div class="value" id="stat-time">—</div><div class="label">Temps total (min)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <!-- Diagnostic alert -->
+        <div class="col-12" id="diagnostic-section" style="display:none">
+          <div class="alert-ai">
+            <div class="icon"><i class="fas fa-robot"></i></div>
+            <div class="flex-grow-1">
+              <div class="fw-600 mb-1">Rapport de l'Agent Diagnostic</div>
+              <div id="diagnostic-message" class="text-muted small"></div>
+              <div class="mt-2">
+                <span class="me-2">Risque : <span id="diagnostic-risk" class="badge-level"></span></span>
+                <span class="me-2">Niveau global : <span id="diagnostic-mastery" class="badge-level"></span></span>
+                <span>Lacunes : <strong id="diagnostic-lacunes">0</strong></span>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" onclick="runAgent()">
+              <i class="fas fa-sync-alt me-1"></i>Relancer
+            </button>
+          </div>
+        </div>
+
+        <!-- Mastery per domain -->
+        <div class="col-12" id="mastery-section" style="display:none">
+          <div class="card">
+            <h6 class="fw-600 mb-3"><i class="fas fa-brain text-primary me-2"></i>Votre maîtrise par domaine</h6>
+            <div id="mastery-list" class="row g-3"></div>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="col-md-7">
+          <div class="card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="fw-600 mb-0"><i class="fas fa-lightbulb text-accent me-2"></i>Cours recommandés par l'IA</h6>
+            </div>
+            <div id="recommendations-list">
+              <p class="text-muted small">Cliquez sur "Analyser mon profil" pour obtenir des recommandations personnalisées.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress per course -->
+        <div class="col-md-5">
+          <div class="card h-100">
+            <h6 class="fw-600 mb-3"><i class="fas fa-chart-line text-primary me-2"></i>Ma progression</h6>
+            <div id="progress-list">
+              <p class="text-muted small">Chargement…</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chatbot -->
+<button id="chat-btn" title="Assistant pédagogique"><i class="fas fa-comments"></i></button>
+<div id="chat-panel">
+  <div class="chat-header">
+    <span><i class="fas fa-robot me-2"></i>Assistant EduAI</span>
+    <button id="chat-close" style="background:none;border:none;color:#fff;cursor:pointer"><i class="fas fa-times"></i></button>
+  </div>
+  <div id="chat-messages" class="chat-messages">
+    <div class="chat-msg bot">Bonjour ! Je suis votre assistant pédagogique. Comment puis-je vous aider dans votre apprentissage ?</div>
+  </div>
+  <div class="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Posez votre question…">
+    <button id="chat-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/auth.js"></script>
+<script>
+const user = requireRole('apprenant');
+if (user) {
+  fillUserInfo(user);
+  loadDashboard();
+  initChatbot();
+}
+
+async function loadDashboard() {
+  try {
+    const [allProgress, diagnostic, recommendations] = await Promise.all([
+      progressAPI.all().catch(() => []),
+      agentAPI.diagnostic().catch(() => null),
+      agentAPI.recommendations().catch(() => null),
+    ]);
+
+    // Stats
+    const totalModules = (allProgress || []).reduce((s, p) => s + (p.completed_modules?.length || 0), 0);
+    const totalTime = (allProgress || []).reduce((s, p) => s + Math.round((p.total_time_seconds || 0) / 60), 0);
+    document.getElementById('stat-courses').textContent = (allProgress || []).length;
+    document.getElementById('stat-modules').textContent = totalModules;
+    document.getElementById('stat-time').textContent = totalTime;
+
+    // Progress list
+    const progressList = document.getElementById('progress-list');
+    if (allProgress?.length) {
+      progressList.innerHTML = allProgress.map(p => `
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="fw-500">${p.course_id}</span>
+            <span class="text-muted">${p.completed_modules?.length || 0} modules</span>
+          </div>
+          <div class="progress"><div class="progress-bar" style="width:${Math.min(100,(p.completed_modules?.length||0)*20)}%"></div></div>
+        </div>`).join('');
+    } else {
+      progressList.innerHTML = '<p class="text-muted small">Aucune progression enregistrée. <a href="/pages/cours.html">Commencer un cours</a></p>';
+    }
+
+    // Diagnostic
+    if (diagnostic) {
+      document.getElementById('diagnostic-section').style.display = 'block';
+      document.getElementById('diagnostic-message').textContent = diagnostic.message;
+      document.getElementById('diagnostic-lacunes').textContent = diagnostic.lacunes?.length || 0;
+      const riskEl = document.getElementById('diagnostic-risk');
+      riskEl.textContent = diagnostic.risk_level;
+      riskEl.className = `badge-risk-${diagnostic.risk_level}`;
+      document.getElementById('stat-score').textContent = (diagnostic.avg_score || 0).toFixed(0) + '%';
+
+      // Overall mastery badge
+      const overallLvl = diagnostic.overall_mastery?.level || 'debutant';
+      const masteryBadge = document.getElementById('diagnostic-mastery');
+      masteryBadge.textContent = overallLvl;
+      masteryBadge.className = `badge-level ${overallLvl}`;
+
+      // Per-domain mastery bars
+      const perDomain = diagnostic.mastery_per_domain || {};
+      const domains = Object.entries(perDomain);
+      if (domains.length) {
+        document.getElementById('mastery-section').style.display = 'block';
+        document.getElementById('mastery-list').innerHTML = domains.map(([domain, m]) => {
+          const colorMap = { debutant: '#22c55e', intermediaire: '#3b82f6', avance: '#7c3aed' };
+          const color = colorMap[m.level] || '#6b7280';
+          const nextLevelHint = m.level === 'debutant'
+            ? `Atteignez 60%+ de moyenne pour passer Intermédiaire`
+            : m.level === 'intermediaire'
+              ? `Atteignez 85%+ de moyenne pour passer Avancé`
+              : `Niveau maximal atteint`;
+          return `
+            <div class="col-md-6">
+              <div style="border:1px solid #e5e7eb;border-radius:.6rem;padding:.85rem">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong class="text-capitalize">${domain}</strong>
+                  <span class="badge-level ${m.level}">${m.level}</span>
+                </div>
+                <div class="progress mb-2" style="height:8px">
+                  <div class="progress-bar" style="width:${m.progress}%;background:${color}"></div>
+                </div>
+                <div class="d-flex justify-content-between" style="font-size:.78rem">
+                  <span class="text-muted">${m.n} quiz · moyenne ${m.avg}%</span>
+                  <span class="text-muted">${nextLevelHint}</span>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    // Recommendations
+    if (recommendations?.recommendations?.length) {
+      document.getElementById('recommendations-list').innerHTML = recommendations.recommendations.map(r => `
+        <div class="d-flex align-items-start gap-2 mb-3">
+          <div class="icon" style="width:36px;height:36px;border-radius:8px;background:#ede9fe;color:#7c3aed;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas fa-star"></i></div>
+          <div>
+            <div class="fw-500 small">${r.title}</div>
+            <div class="text-muted" style="font-size:.78rem">${r.reason}</div>
+            <a href="/pages/cours_detail.html?id=${r.course_id}" class="btn btn-sm btn-outline-primary mt-1" style="font-size:.75rem;padding:.2rem .6rem">Voir le cours</a>
+          </div>
+        </div>`).join('');
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+async function runAgent() {
+  const btn = event?.target;
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  try {
+    await agentAPI.run();
+    loadDashboard();
+  } catch (e) {
+    alert('Erreur lors de l\'analyse: ' + (e.detail || 'Réessayez'));
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sync-alt me-1"></i>Relancer'; }
+  }
+}
+</script>
+</body>
+</html>

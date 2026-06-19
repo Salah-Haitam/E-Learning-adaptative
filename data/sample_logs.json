@@ -1,0 +1,143 @@
+{
+  "users": [
+    {
+      "uid": "user_demo_apprenant",
+      "email": "apprenant@demo.com",
+      "full_name": "Alice Apprenant",
+      "role": "apprenant",
+      "initial_level": "intermediaire",
+      "learning_style": "visual"
+    },
+    {
+      "uid": "user_demo_formateur",
+      "email": "formateur@demo.com",
+      "full_name": "Bob Formateur",
+      "role": "formateur"
+    },
+    {
+      "uid": "user_demo_admin",
+      "email": "admin@demo.com",
+      "full_name": "Admin Système",
+      "role": "admin"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course_python_intro",
+      "title": "Introduction à Python",
+      "description": "Apprenez les bases de la programmation Python : variables, boucles, fonctions et structures de données.",
+      "domain": "programmation",
+      "difficulty": "debutant",
+      "tags": ["python", "programmation", "débutant"]
+    },
+    {
+      "id": "course_ml_basics",
+      "title": "Machine Learning Fondamentaux",
+      "description": "Comprenez les concepts du machine learning : régression, classification, et évaluation des modèles.",
+      "domain": "machine learning",
+      "difficulty": "intermediaire",
+      "tags": ["ML", "data science", "scikit-learn"]
+    },
+    {
+      "id": "course_deep_learning",
+      "title": "Deep Learning avec Keras",
+      "description": "Plongez dans les réseaux de neurones profonds avec TensorFlow et Keras.",
+      "domain": "deep learning",
+      "difficulty": "avance",
+      "tags": ["deep learning", "keras", "neural networks"]
+    }
+  ],
+  "modules": {
+    "course_python_intro": [
+      {
+        "id": "mod_python_1",
+        "title": "Variables et Types de Données",
+        "content": "En Python, les variables permettent de stocker des données. Les types principaux sont : int (entier), float (décimal), str (chaîne de caractères), bool (booléen). Les variables sont créées par assignation : x = 5. Python est typé dynamiquement, le type est déduit automatiquement.",
+        "order": 1,
+        "difficulty": "debutant"
+      },
+      {
+        "id": "mod_python_2",
+        "title": "Boucles et Conditions",
+        "content": "Les structures de contrôle en Python : if/elif/else pour les conditions, for et while pour les boucles. La boucle for itère sur des séquences (listes, tuples, range). Le mot-clé break sort de la boucle, continue passe à l'itération suivante.",
+        "order": 2,
+        "difficulty": "debutant"
+      },
+      {
+        "id": "mod_python_3",
+        "title": "Fonctions",
+        "content": "Une fonction Python est définie avec le mot-clé def. Elle peut prendre des arguments positionnels, par mot-clé, ou par défaut. Le mot-clé return renvoie une valeur. Les fonctions lambda sont des fonctions anonymes en une ligne.",
+        "order": 3,
+        "difficulty": "debutant"
+      }
+    ],
+    "course_ml_basics": [
+      {
+        "id": "mod_ml_1",
+        "title": "Régression Linéaire",
+        "content": "La régression linéaire modélise la relation entre une variable dépendante y et une ou plusieurs variables indépendantes x. La formule est y = ax + b. On minimise l'erreur quadratique moyenne (MSE) pour trouver les coefficients optimaux.",
+        "order": 1,
+        "difficulty": "intermediaire"
+      },
+      {
+        "id": "mod_ml_2",
+        "title": "Classification avec K-NN",
+        "content": "L'algorithme K-Nearest Neighbors classe un point en regardant les k points les plus proches. Le choix de k est crucial : trop petit = surapprentissage, trop grand = sous-apprentissage. Distance euclidienne ou Manhattan sont couramment utilisées.",
+        "order": 2,
+        "difficulty": "intermediaire"
+      }
+    ],
+    "course_deep_learning": [
+      {
+        "id": "mod_dl_1",
+        "title": "Perceptron et Réseaux de Neurones",
+        "content": "Un perceptron est l'unité de base d'un réseau de neurones. Il calcule une somme pondérée des entrées plus un biais, puis applique une fonction d'activation (sigmoid, ReLU, tanh). Un réseau multicouche empile plusieurs perceptrons.",
+        "order": 1,
+        "difficulty": "avance"
+      }
+    ]
+  },
+  "session_logs": [
+    {
+      "user_id": "user_demo_apprenant",
+      "type": "module_progress",
+      "course_id": "course_python_intro",
+      "module_id": "mod_python_1",
+      "completed": true,
+      "time_spent_seconds": 420,
+      "timestamp": "2026-04-28T10:15:00Z"
+    },
+    {
+      "user_id": "user_demo_apprenant",
+      "type": "quiz_completed",
+      "module_id": "mod_python_1",
+      "score": 80,
+      "timestamp": "2026-04-28T10:25:00Z"
+    },
+    {
+      "user_id": "user_demo_apprenant",
+      "type": "module_progress",
+      "course_id": "course_python_intro",
+      "module_id": "mod_python_2",
+      "completed": true,
+      "time_spent_seconds": 600,
+      "timestamp": "2026-04-29T14:30:00Z"
+    },
+    {
+      "user_id": "user_demo_apprenant",
+      "type": "quiz_completed",
+      "module_id": "mod_python_2",
+      "score": 40,
+      "timestamp": "2026-04-29T14:50:00Z"
+    },
+    {
+      "user_id": "user_demo_apprenant",
+      "type": "module_progress",
+      "course_id": "course_ml_basics",
+      "module_id": "mod_ml_1",
+      "completed": false,
+      "time_spent_seconds": 180,
+      "timestamp": "2026-05-01T09:00:00Z"
+    }
+  ]
+}

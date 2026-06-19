@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduAI — Plateforme E-Learning Adaptative</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script>
+    // Redirect to login or appropriate dashboard
+    const token = localStorage.getItem('access_token');
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (token && user) {
+      const map = { apprenant: '/pages/dashboard_apprenant.html', formateur: '/pages/dashboard_formateur.html', admin: '/pages/dashboard_admin.html' };
+      window.location.href = map[user.role] || '/pages/login.html';
+    } else {
+      window.location.href = '/pages/login.html';
+    }
+  </script>
+</head>
+<body></body>
+</html>
